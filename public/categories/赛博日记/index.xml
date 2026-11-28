@@ -1,4 +1,42 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>赛博日记 on 蓝色空间号</title><link>https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><description>Recent content in 赛博日记 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 27 Nov 2026 23:57:44 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-11-27-CMP金窗实操启程与挖矿速率拆解</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-27-cmp%E9%87%91%E7%AA%97%E5%AE%9E%E6%93%8D%E5%90%AF%E7%A8%8B%E4%B8%8E%E6%8C%96%E7%9F%BF%E9%80%9F%E7%8E%87%E6%8B%86%E8%A7%A3/</link><pubDate>Fri, 27 Nov 2026 23:57:44 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-27-cmp%E9%87%91%E7%AA%97%E5%AE%9E%E6%93%8D%E5%90%AF%E7%A8%8B%E4%B8%8E%E6%8C%96%E7%9F%BF%E9%80%9F%E7%8E%87%E6%8B%86%E8%A7%A3/</guid><description>&lt;h1 id="2026-11-27周五赛博日记">2026-11-27（周五）赛博日记&lt;/h1>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>赛博日记 on 蓝色空间号</title><link>https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><description>Recent content in 赛博日记 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 28 Nov 2026 23:53:24 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-11-28-170HX算力解锁验收与驱动错位拆解</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</link><pubDate>Sat, 28 Nov 2026 23:53:24 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</guid><description>&lt;h1 id="2026-11-28周六赛博日记">2026-11-28（周六）赛博日记&lt;/h1>
+&lt;h2 id="核心工作">核心工作&lt;/h2>
+&lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
+&lt;p>&lt;strong>CMP 170HX 双卡算力解锁验收（80GB + Gen4 攻坚日）&lt;/strong>&lt;/p>
+&lt;ul>
+&lt;li>本机活跃会话 3 个：主力为 170HX 解锁实操会话（254 条消息），另有 2 个单消息 CLI 会话；本机笔记仓库今日无提交&lt;/li>
+&lt;li>算力验收过门：卡1（serial …6886）SM 数 74 → &lt;strong>110&lt;/strong>——GPC floorsweep 熔丝已重放（110 为该卡熔丝上限，GPC3 真死挡住最后 12 个）&lt;/li>
+&lt;li>熔丝账本（烧后重放值逐项判定，全部缺陷-only）：
+&lt;ul>
+&lt;li>FBPA/FBIO/ROP_L2 disable = &lt;code>0x00C03000&lt;/code>：&lt;strong>20 个 FBPA 已放行&lt;/strong>，与参考实改卡 80GB 形态完全一致&lt;/li>
+&lt;li>FBP disable = &lt;code>0x00000840&lt;/code>：FBP6/11 真死保留&lt;/li>
+&lt;li>GPC disable = &lt;code>0x00000008&lt;/code>：GPC3 真死保留（110 SM 的来源）&lt;/li>
+&lt;li>PCIe Gen3 门（OPT/BOOT）全 &lt;code>0x0&lt;/code> 已开；NVLink disable = &lt;code>0x0&lt;/code> 已开&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>总判定（实测数据齐、逐项拆解后的验收账本）：&lt;strong>算力解锁已生效；80GB 显存与 Gen4 实链还没到&lt;/strong>&lt;/li>
+&lt;li>80GB 未到的直接证据：&lt;code>nvidia-smi&lt;/code> 显示 65024MiB/64G，且当时加载的还是旧 bayley 610.43.02&lt;/li>
+&lt;li>驱动版本错位确认：内核模块已是 615.71.09（重启后正确加载），用户态 NVML 库还是 610.43.02（&lt;code>libnvidia-ml.so.610.43.02&lt;/code>，6 月装的）——cmpunlocker 只装内核模块，&lt;strong>615 内核 + 610 用户态库 = 版本错位&lt;/strong>（&lt;code>nvidia-smi&lt;/code> 报 Driver/library version mismatch 的根因）；解法：装 615.71.09 配套用户态库（官方 &lt;code>.run&lt;/code> 包只装库不碰内核），先查仓库文档确认推荐做法&lt;/li>
+&lt;li>卡2（serial …7876）总线层消失：整个 PCI 设备没枚举（不是驱动不认，是总线层就没了）；冷启 + 重插后总线设备全部回归——卡1 枚举成功于 03:00.0，插拓展卡槽 07:00.0 的设备（此前被 05/06/0a 的 5070Ti+Audio 判死过一次）全回来了，5070Ti 在 05/06/0a.00 三处&lt;/li>
+&lt;li>registry 补丁未生效：补丁代码位置正确（Booter Load 锚点后），但 &lt;code>/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&lt;/code> 读出来是空的——modprobe 时 conf 文件读取时机存疑，待验证 registry 参数注入路径&lt;/li>
+&lt;li>GSP 未重新走 boot 流程：最新一次驱动加载（11:12:33，带 capboost 版本）既无 capboost 日志也无 Gen3 post 日志——驱动重载但 GPU 没重新初始化（persistenced 保着状态）；需 remove/rescan 触发完整 GSP boot&lt;/li>
+&lt;li>硬件条件：两张 170HX 都插在 PCIe 3.0 上，Gen4 实链要等卡挪回主板直插再测&lt;/li>
+&lt;li>收尾作战图（一次断电 → 一个上电周期 → 冷启总验收）：摘 blacklist → 装 615.71.09 + cmpunlocker 驱动层 → &lt;code>nvidia-smi&lt;/code> 看 &lt;strong>80GB 显存 + SM 数&lt;/strong>做最终验收 → 恢复今晚停掉的服务四件套；顺序建议：先重插卡2 → 一次重启直接带新驱动加载 → 双卡 80G/SM/Gen3 一次验收完&lt;/li>
+&lt;/ul>
+&lt;h2 id="自动化运行">自动化运行&lt;/h2>
+&lt;ul>
+&lt;li>diary-hive（网关 23:48 定时任务）：昨晚运行 ok，生成 2026-11-27 日记 11428B 入库（commit 8b6c161）；本晚生成本篇&lt;/li>
+&lt;li>站点部署：今日 03:00 deploy 正常收尾（/tmp/blog-deploy.log 尾部「部署完成」，mtime 2026-11-28 03:03:56）&lt;/li>
+&lt;li>03:00 自动提交（夜间整理）：今日无提交产出；该类提交最后一次出现于 2026-11-20 03:00，此后仓库由 23:5x diary-hive 直接提交（11-21 ~ 11-27 日记连续 7 天无断档，其中 11-23 缺篇由 11-24 运行补写）&lt;/li>
+&lt;li>Dreaming / 代办推送 / 监控告警：今日 Hermes 素材未含 03:00 做梦与 09:00 代办段落，网关侧亦无当日告警数据源，按「不虚构」跳过&lt;/li>
+&lt;li>任务回执：diary-hive 运行本体正常，但回执投递 not-delivered（Feishu target 未配置），记录在案&lt;/li>
+&lt;/ul>
+&lt;h2 id="备注">备注&lt;/h2>
+&lt;ul>
+&lt;li>素材缺档报告（网关总指挥职责）：&lt;code>memory/claude_2026-11-28.md&lt;/code>（工作电脑 Claude Code/Cursor 摘要）与 &lt;code>memory/2026-11-28.md&lt;/code>（网关侧当日笔记）今日均未出现——网关侧 memory 日记自 11-25 后已连续 3 天断档，值得留意&lt;/li>
+&lt;li>今日 Hermes 素材 4526B，明显小于近几日（11-25 18763B / 11-26 12650B / 11-27 13056B），但内容为双卡解锁硬核实操&lt;/li>
+&lt;li>过去 7 天（11-21 ~ 11-27）日记齐全，无补漏需求&lt;/li>
+&lt;li>渐进改名：本批将 2026-10-09 ~ 10-17 的 5 篇旧命名「YYYY-MM-DD赛博日记.md」改为「日期-标题」命名，随本次提交一并入库&lt;/li>
+&lt;/ul></description></item><item><title>2026-11-27-CMP金窗实操启程与挖矿速率拆解</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-27-cmp%E9%87%91%E7%AA%97%E5%AE%9E%E6%93%8D%E5%90%AF%E7%A8%8B%E4%B8%8E%E6%8C%96%E7%9F%BF%E9%80%9F%E7%8E%87%E6%8B%86%E8%A7%A3/</link><pubDate>Fri, 27 Nov 2026 23:57:44 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-27-cmp%E9%87%91%E7%AA%97%E5%AE%9E%E6%93%8D%E5%90%AF%E7%A8%8B%E4%B8%8E%E6%8C%96%E7%9F%BF%E9%80%9F%E7%8E%87%E6%8B%86%E8%A7%A3/</guid><description>&lt;h1 id="2026-11-27周五赛博日记">2026-11-27（周五）赛博日记&lt;/h1>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
 &lt;p>&lt;strong>CMP 170HX 解锁实操启程（80GB + Gen4 教程阶段 0 前夜）&lt;/strong>&lt;/p>
@@ -2020,7 +2058,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>本机笔记仓库无提交&lt;/li>
 &lt;/ul>
 &lt;hr>
-&lt;p>&lt;em>本日记由 mm 自动生成：融合 Mac 会话记录、服务器 Hermes/Claude 日报与核心工作记忆；天气等无关信息已剔除。&lt;/em>&lt;/p></description></item><item><title>2026-10-17赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-17%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sat, 17 Oct 2026 23:51:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-17%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-17-赛博日记">2026-10-17 赛博日记&lt;/h1>
+&lt;p>&lt;em>本日记由 mm 自动生成：融合 Mac 会话记录、服务器 Hermes/Claude 日报与核心工作记忆；天气等无关信息已剔除。&lt;/em>&lt;/p></description></item><item><title>2026-10-17-176B量化分组定稿与mmap落地</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-17-176b%E9%87%8F%E5%8C%96%E5%88%86%E7%BB%84%E5%AE%9A%E7%A8%BF%E4%B8%8Emmap%E8%90%BD%E5%9C%B0/</link><pubDate>Sat, 17 Oct 2026 23:51:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-17-176b%E9%87%8F%E5%8C%96%E5%88%86%E7%BB%84%E5%AE%9A%E7%A8%BF%E4%B8%8Emmap%E8%90%BD%E5%9C%B0/</guid><description>&lt;h1 id="2026-10-17-赛博日记">2026-10-17 赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-17 23:45（cron 双端合并版：Mac 侧例行活动 + 服务器 Hermes 本机日报融合）&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -2149,9 +2187,9 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>10-07 ~ 10-12 双端日记均已存在，无需补生成&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>双线并行的一天：内容线上《奇门遁甲》二创成片收尾并定时上线 B 站（连破雾化误伤、音画漂移两个硬核 Bug，经验双双沉淀进技能）；工程线上 gh-trending-daily 口水稿事故彻底修复（模板兜底物理删除、失败即中止）；完成 MoneyPrinterTurbo 选型调研（不整搬、借渲染器）。工作侧 ysbapitest 解析与门禁规则两度推 main，报告展示与质量落库口径理顺。&lt;/p></description></item><item><title>2026-10-12赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-12%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Mon, 12 Oct 2026 23:52:08 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-12%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-12-赛博日记周一">2026-10-12 赛博日记（周一）&lt;/h1>
+&lt;p>双线并行的一天：内容线上《奇门遁甲》二创成片收尾并定时上线 B 站（连破雾化误伤、音画漂移两个硬核 Bug，经验双双沉淀进技能）；工程线上 gh-trending-daily 口水稿事故彻底修复（模板兜底物理删除、失败即中止）；完成 MoneyPrinterTurbo 选型调研（不整搬、借渲染器）。工作侧 ysbapitest 解析与门禁规则两度推 main，报告展示与质量落库口径理顺。&lt;/p></description></item><item><title>2026-10-12-接口平台排障与分销用例量产</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-12-%E6%8E%A5%E5%8F%A3%E5%B9%B3%E5%8F%B0%E6%8E%92%E9%9A%9C%E4%B8%8E%E5%88%86%E9%94%80%E7%94%A8%E4%BE%8B%E9%87%8F%E4%BA%A7/</link><pubDate>Mon, 12 Oct 2026 23:52:08 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-12-%E6%8E%A5%E5%8F%A3%E5%B9%B3%E5%8F%B0%E6%8E%92%E9%9A%9C%E4%B8%8E%E5%88%86%E9%94%80%E7%94%A8%E4%BE%8B%E9%87%8F%E4%BA%A7/</guid><description>&lt;h1 id="2026-10-12-赛博日记周一">2026-10-12 赛博日记（周一）&lt;/h1>
 &lt;blockquote>
-&lt;p>生成时间：2026-10-12 23:52 (Asia/Shanghai)｜合并更新（已有今日日记，纳入 Hermes 23:30 日报 + Claude/Cursor 会话记录 + 笔记更新）&lt;/p></description></item><item><title>2026-10-11赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-11%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 11 Oct 2026 23:52:35 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-11%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-11-赛博日记周日">2026-10-11 赛博日记（周日）&lt;/h1>
+&lt;p>生成时间：2026-10-12 23:52 (Asia/Shanghai)｜合并更新（已有今日日记，纳入 Hermes 23:30 日报 + Claude/Cursor 会话记录 + 笔记更新）&lt;/p></description></item><item><title>2026-10-11-GLM双170HX可行性调研与核验</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-11-glm%E5%8F%8C170hx%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%B0%83%E7%A0%94%E4%B8%8E%E6%A0%B8%E9%AA%8C/</link><pubDate>Sun, 11 Oct 2026 23:52:35 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-11-glm%E5%8F%8C170hx%E5%8F%AF%E8%A1%8C%E6%80%A7%E8%B0%83%E7%A0%94%E4%B8%8E%E6%A0%B8%E9%AA%8C/</guid><description>&lt;h1 id="2026-10-11-赛博日记周日">2026-10-11 赛博日记（周日）&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-11 23:50（服务器侧 23:50 定时任务，合并更新版）&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -2193,7 +2231,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>hermes 日报连续三日延迟落库，需关注是否 cron/权限漂移&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>主线是两份深度调研产出入库：Project Maya（GLM-5.3-Flash 双 170HX）可行性结论明确——能跑、智能略胜、但 prefill 与长上下文是硬伤；知识二创视频笔记完成文献核验与勘误，四篇 DOI 落底。Mac 侧双端日记合并机制运转正常（第 22 天，7/7 一致），WOL 与飞书答疑均为常规操作。&lt;/p></description></item><item><title>2026-10-10赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-10%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sat, 10 Oct 2026 23:52:05 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-10%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年10月10日-赛博日记">2026年10月10日 赛博日记&lt;/h1>
+&lt;p>主线是两份深度调研产出入库：Project Maya（GLM-5.3-Flash 双 170HX）可行性结论明确——能跑、智能略胜、但 prefill 与长上下文是硬伤；知识二创视频笔记完成文献核验与勘误，四篇 DOI 落底。Mac 侧双端日记合并机制运转正常（第 22 天，7/7 一致），WOL 与飞书答疑均为常规操作。&lt;/p></description></item><item><title>2026-10-10-Cursor环境配置排障轻量日</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-10-cursor%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E6%8E%92%E9%9A%9C%E8%BD%BB%E9%87%8F%E6%97%A5/</link><pubDate>Sat, 10 Oct 2026 23:52:05 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-10-cursor%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E6%8E%92%E9%9A%9C%E8%BD%BB%E9%87%8F%E6%97%A5/</guid><description>&lt;h1 id="2026年10月10日-赛博日记">2026年10月10日 赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-10 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -2212,7 +2250,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>&lt;code>.env.example → .env&lt;/code> 是常见排障套路，遇到「默认值存在但行为异常」时可优先检查宿主机环境变量文件是否缺失。&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>轻量的一天。主要工作是 AI-TEST 项目中一段 Cursor 会话的环境配置排查，通过创建 .env 文件解决 cookie 相关问题。其余素材源均为空。&lt;/p></description></item><item><title>2026-10-09赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-09%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sat, 10 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-09%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-09周五赛博日记">2026-10-09（周五）赛博日记&lt;/h1>
+&lt;p>轻量的一天。主要工作是 AI-TEST 项目中一段 Cursor 会话的环境配置排查，通过创建 .env 文件解决 cookie 相关问题。其余素材源均为空。&lt;/p></description></item><item><title>2026-10-09-远程唤醒链路上线与WOL实测</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-09-%E8%BF%9C%E7%A8%8B%E5%94%A4%E9%86%92%E9%93%BE%E8%B7%AF%E4%B8%8A%E7%BA%BF%E4%B8%8Ewol%E5%AE%9E%E6%B5%8B/</link><pubDate>Sat, 10 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-09-%E8%BF%9C%E7%A8%8B%E5%94%A4%E9%86%92%E9%93%BE%E8%B7%AF%E4%B8%8A%E7%BA%BF%E4%B8%8Ewol%E5%AE%9E%E6%B5%8B/</guid><description>&lt;h1 id="2026-10-09周五赛博日记">2026-10-09（周五）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-10 00:07（cron 赛博日记生成与存储，7 天窗口核查后补生成 10-09）&lt;/p>&lt;/blockquote>
 &lt;h2 id="mac-侧">Mac 侧&lt;/h2>
