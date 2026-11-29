@@ -1,4 +1,43 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 28 Nov 2026 23:53:24 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-11-28-170HX算力解锁验收与驱动错位拆解</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</link><pubDate>Sat, 28 Nov 2026 23:53:24 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</guid><description>&lt;h1 id="2026-11-28周六赛博日记">2026-11-28（周六）赛博日记&lt;/h1>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 29 Nov 2026 23:52:23 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-11-29-年终绩效评语定稿与测试效能复盘</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-29-%E5%B9%B4%E7%BB%88%E7%BB%A9%E6%95%88%E8%AF%84%E8%AF%AD%E5%AE%9A%E7%A8%BF%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%95%88%E8%83%BD%E5%A4%8D%E7%9B%98/</link><pubDate>Sun, 29 Nov 2026 23:52:23 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-29-%E5%B9%B4%E7%BB%88%E7%BB%A9%E6%95%88%E8%AF%84%E8%AF%AD%E5%AE%9A%E7%A8%BF%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%95%88%E8%83%BD%E5%A4%8D%E7%9B%98/</guid><description>&lt;h1 id="2026-11-29周日赛博日记">2026-11-29（周日）赛博日记&lt;/h1>
+&lt;h2 id="核心工作">核心工作&lt;/h2>
+&lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
+&lt;p>&lt;strong>2026 年终研发绩效评语定稿（多轮打磨）&lt;/strong>&lt;/p>
+&lt;ul>
+&lt;li>本机活跃会话 2 个：主力为年终绩效评语写作会话（7 条消息，含 4 轮迭代指令），另有 1 个单消息自动会话；本机笔记仓库今日无提交&lt;/li>
+&lt;li>任务：2026 年终研发绩效评价（测试组）评语撰写，按模板「业绩 A / 成长 S」举证要求组织——S/A 必须围绕客户价值/财务结果、工作效率提升、组织影响面展开&lt;/li>
+&lt;li>写作迭代轨迹（4 轮指令驱动）：
+&lt;ul>
+&lt;li>初稿约 1100 字（远低于 4000 字上限）：「结论先行 + 分层举证」结构，数字全部取自自评材料&lt;/li>
+&lt;li>「缩到 400 字」→ 压缩版&lt;/li>
+&lt;li>「总结性语句避免简单复述项目」→ 删项目复述、上升到方法论与组织价值&lt;/li>
+&lt;li>终稿约 380 字：项目事实降级为括号级证据，总结句只保留判断性表述——「资产驱动」「缺陷拦截前移」「能力从个人到组织转移」&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>评语援引的三项测试效能建设（全年实绩）：
+&lt;ul>
+&lt;li>项目X（接口自动化测试平台）：TAPD 触发→harness 智能生成用例→数据回滚保证可重复执行→AI 分析+人审一键提单→缺陷自动验证关闭的完整闭环；11 月单月转化用例 784 条、人审核后确认缺陷 21 条，缺陷拦截由「上线后用户反馈」前移至「合入前」&lt;/li>
+&lt;li>项目Y（用例生成产线）：Cursor 用例生成 skills + 以 Cursor Agent 为底座自建 Web 端多 Key 聚合服务（解决多人同时使用的限速与额度不足）；「需求文档输入→用例自动生成→反向校验需求→人工优化→AI 初审→人审+自动入库」五阶段管线在测试团队全面实装，用例产出反哺上游开发 AI 自测、缩短单迭代交付周期&lt;/li>
+&lt;li>项目Z（AI 前端自动化）：制定自然语言用例结构标准，接入 browser-use 直驱端到端测试；自然语言用例与传统 UI 自动化组成 475 条回归用例集，每日定时执行、疑似缺陷自动预警，回归保障从「人到场才测」变为「无人值守持续在测」&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>成长 S 论证口径（终稿）：承担标准制定+推广落地双重角色；无现成方案时自行完成技术选型与架构决策（多 Key 聚合、数据回滚、「AI 初筛+人工终审」分层审核）；主动跨界协同（运维、后端、开发、全组测试）；效率与成本结果可量化可复现&lt;/li>
+&lt;/ul>
+&lt;h2 id="自动化运行">自动化运行&lt;/h2>
+&lt;ul>
+&lt;li>diary-hive（网关 23:48 定时任务）：昨晚运行 ok，生成 2026-11-28 日记入库（commit e290804）；本晚生成本篇&lt;/li>
+&lt;li>站点部署：今日 03:00 deploy 正常收尾（/tmp/blog-deploy.log「部署完成」，mtime 2026-11-29 03:02），2026-11-28 日记同步上线&lt;/li>
+&lt;li>03:00 自动提交（夜间整理）：今日无提交产出（该类提交最后一次出现于 2026-11-20 03:00，此后仓库由 23:5x diary-hive 直接提交）&lt;/li>
+&lt;li>大肥鱼直播看板（11-28 战报，Mac 侧自动会话产出）：弹幕 0·AI 回复 0·点歌 0（成 0）·动作 0·断流重启 0·粉丝 168（持平）&lt;/li>
+&lt;li>Dreaming / 代办推送 / 监控告警：今日 Hermes 素材未含相关段落，网关侧亦无当日告警数据源，按「不虚构」跳过&lt;/li>
+&lt;/ul>
+&lt;h2 id="备注">备注&lt;/h2>
+&lt;ul>
+&lt;li>素材缺档报告（网关总指挥职责）：&lt;code>memory/claude_2026-11-29.md&lt;/code>（工作电脑 Claude Code/Cursor 摘要）与 &lt;code>memory/2026-11-29.md&lt;/code>（网关侧当日笔记）今日均未出现——claude 摘要最近一次为 11-27（已断 2 天），网关侧 memory 日记自 11-25 后已连续 4 天断档&lt;/li>
+&lt;li>今日 Hermes 素材 7558B，回到健康区间（11-28 曾降至 4526B）&lt;/li>
+&lt;li>过去 7 天（11-22 ~ 11-28）日记齐全，无补漏需求&lt;/li>
+&lt;li>孤立文件观察：&lt;code>赛博日记/赛博日记.md&lt;/code>（1325B，H1 标注 2026-03-12、mtime 11-15 23:48）与当日正篇《2026-03-12-飞书插件排查与控制台跨域修复.md》内容不同，疑似历史误生成残片——本次不动，留待人工确认后处置&lt;/li>
+&lt;li>渐进改名：本批将 2026-10-04 ~ 10-08 的 5 篇旧命名「YYYY-MM-DD赛博日记.md」改为「日期-标题」命名，随本次提交一并入库&lt;/li>
+&lt;/ul></description></item><item><title>2026-11-28-170HX算力解锁验收与驱动错位拆解</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</link><pubDate>Sat, 28 Nov 2026 23:53:24 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-11-28-170hx%E7%AE%97%E5%8A%9B%E8%A7%A3%E9%94%81%E9%AA%8C%E6%94%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8%E9%94%99%E4%BD%8D%E6%8B%86%E8%A7%A3/</guid><description>&lt;h1 id="2026-11-28周六赛博日记">2026-11-28（周六）赛博日记&lt;/h1>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
 &lt;p>&lt;strong>CMP 170HX 双卡算力解锁验收（80GB + Gen4 攻坚日）&lt;/strong>&lt;/p>
@@ -2602,15 +2641,15 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>做梦：deep 1 轮（0 晋升）、REM 5 主题、light 4 候选暂存&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>技术丰收的一天：服务器侧远程唤醒工具全链路上线待域名解析，诺贝尔六集知识视频全部投稿收官（E05/E06 明晚上线），字幕超屏/多音字/AI 味三个产线问题落进技能卡；另修复 GRUB recordfail、飞书墓碑会话、微信三模型连环故障三大疑难。Mac 侧安静，仅做梦与例行心跳，晚间配合唤醒链路做了两次 WOL 实测广播。&lt;/p></description></item><item><title>2026-10-08赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Fri, 09 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-08周四赛博日记">2026-10-08（周四）赛博日记&lt;/h1>
+&lt;p>技术丰收的一天：服务器侧远程唤醒工具全链路上线待域名解析，诺贝尔六集知识视频全部投稿收官（E05/E06 明晚上线），字幕超屏/多音字/AI 味三个产线问题落进技能卡；另修复 GRUB recordfail、飞书墓碑会话、微信三模型连环故障三大疑难。Mac 侧安静，仅做梦与例行心跳，晚间配合唤醒链路做了两次 WOL 实测广播。&lt;/p></description></item><item><title>2026-10-08-回归用例批量导入TAPD攻坚</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-08-%E5%9B%9E%E5%BD%92%E7%94%A8%E4%BE%8B%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5tapd%E6%94%BB%E5%9D%9A/</link><pubDate>Fri, 09 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-08-%E5%9B%9E%E5%BD%92%E7%94%A8%E4%BE%8B%E6%89%B9%E9%87%8F%E5%AF%BC%E5%85%A5tapd%E6%94%BB%E5%9D%9A/</guid><description>&lt;h1 id="2026-10-08周四赛博日记">2026-10-08（周四）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-08 23:53（服务器 cron 合并更新版；23:46 Mac 单端版已并入）&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-claude-code--cursor-工作记录共-7-个会话117-条消息">💻 Claude Code / Cursor 工作记录（共 7 个会话，117 条消息）&lt;/h3>
-&lt;p>&lt;strong>1. 回归用例 CSV 批量导入 TAPD（09:55，&lt;code>e/code/regression-cases&lt;/code>，44 消息）&lt;/strong>&lt;/p></description></item><item><title>2026-10-07赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-07%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Wed, 07 Oct 2026 23:54:00 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-07%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-07-赛博日记双端合并版">2026-10-07 赛博日记（双端合并版）&lt;/h1>
+&lt;p>&lt;strong>1. 回归用例 CSV 批量导入 TAPD（09:55，&lt;code>e/code/regression-cases&lt;/code>，44 消息）&lt;/strong>&lt;/p></description></item><item><title>2026-10-07-诺奖解读四集视频闭环投稿</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-07-%E8%AF%BA%E5%A5%96%E8%A7%A3%E8%AF%BB%E5%9B%9B%E9%9B%86%E8%A7%86%E9%A2%91%E9%97%AD%E7%8E%AF%E6%8A%95%E7%A8%BF/</link><pubDate>Wed, 07 Oct 2026 23:54:00 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-07-%E8%AF%BA%E5%A5%96%E8%A7%A3%E8%AF%BB%E5%9B%9B%E9%9B%86%E8%A7%86%E9%A2%91%E9%97%AD%E7%8E%AF%E6%8A%95%E7%A8%BF/</guid><description>&lt;h1 id="2026-10-07-赛博日记双端合并版">2026-10-07 赛博日记（双端合并版）&lt;/h1>
 &lt;blockquote>
 &lt;p>来源：Mac 侧（本日无 memory 日志、无人工对话记录）+ 服务器 hermes 2026-10-07 日报（6 个活跃会话，均为 cli）
-注：已剔除天气等无关信息，仅汇总笔记、对话与核心工作记忆。&lt;/p></description></item><item><title>2026-10-06赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-06%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Wed, 07 Oct 2026 03:00:01 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-06%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-06-赛博日记双端合并版">2026-10-06 赛博日记（双端合并版）&lt;/h1>
+注：已剔除天气等无关信息，仅汇总笔记、对话与核心工作记忆。&lt;/p></description></item><item><title>2026-10-06-vLLM生产栈评估定案与SM激活</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-06-vllm%E7%94%9F%E4%BA%A7%E6%A0%88%E8%AF%84%E4%BC%B0%E5%AE%9A%E6%A1%88%E4%B8%8Esm%E6%BF%80%E6%B4%BB/</link><pubDate>Wed, 07 Oct 2026 03:00:01 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-06-vllm%E7%94%9F%E4%BA%A7%E6%A0%88%E8%AF%84%E4%BC%B0%E5%AE%9A%E6%A1%88%E4%B8%8Esm%E6%BF%80%E6%B4%BB/</guid><description>&lt;h1 id="2026-10-06-赛博日记双端合并版">2026-10-06 赛博日记（双端合并版）&lt;/h1>
 &lt;h2 id="-服务器--工作站侧来源hermes-2026-10-06-日报3-个活跃会话">🖥️ 服务器 / 工作站侧（来源：hermes 2026-10-06 日报，3 个活跃会话）&lt;/h2>
 &lt;h3 id="vllm-生产栈升级评估定案weixin-会话1324-条消息">vLLM 生产栈升级评估定案（weixin 会话，1324 条消息）&lt;/h3>
 &lt;ul>
@@ -2648,7 +2687,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>38server 不可达持续（自 9-21 起，第 15 天），假期已结束，待用户决断&lt;/li>
 &lt;li>memory_search 索引重建仍待用户执行 &lt;code>openclaw memory index --force&lt;/code>&lt;/li>
 &lt;li>服务器 Todoist 工具缺失（任务数据缺待补）&lt;/li>
-&lt;/ul></description></item><item><title>2026-10-05赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-05%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Tue, 06 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-05%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-05-赛博日记双端合并版">2026-10-05 赛博日记（双端合并版）&lt;/h1>
+&lt;/ul></description></item><item><title>2026-10-05-视频产线丰收与配音首战</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-05-%E8%A7%86%E9%A2%91%E4%BA%A7%E7%BA%BF%E4%B8%B0%E6%94%B6%E4%B8%8E%E9%85%8D%E9%9F%B3%E9%A6%96%E6%88%98/</link><pubDate>Tue, 06 Oct 2026 03:00:02 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-05-%E8%A7%86%E9%A2%91%E4%BA%A7%E7%BA%BF%E4%B8%B0%E6%94%B6%E4%B8%8E%E9%85%8D%E9%9F%B3%E9%A6%96%E6%88%98/</guid><description>&lt;h1 id="2026-10-05-赛博日记双端合并版">2026-10-05 赛博日记（双端合并版）&lt;/h1>
 &lt;h2 id="-服务器--工作站侧来源hermes-2026-10-05-日报11-个活跃会话">🖥️ 服务器 / 工作站侧（来源：hermes 2026-10-05 日报，11 个活跃会话）&lt;/h2>
 &lt;h3 id="视频产线丰收日">视频产线丰收日&lt;/h3>
 &lt;ul>
@@ -2677,7 +2716,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>38server 不可达持续（自 9-21 起），假期后提请用户决断&lt;/li>
 &lt;li>memory_search 索引重建仍待用户执行 &lt;code>openclaw memory index --force&lt;/code>&lt;/li>
 &lt;li>服务器 Todoist 工具缺失（任务数据缺待补）&lt;/li>
-&lt;/ul></description></item><item><title>2026-10-04赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-04%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 04 Oct 2026 23:53:22 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-04%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-10-04周日国庆假期赛博日记">2026-10-04（周日·国庆假期）赛博日记&lt;/h1>
+&lt;/ul></description></item><item><title>2026-10-04-国庆远程观影与服务自启排障</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-04-%E5%9B%BD%E5%BA%86%E8%BF%9C%E7%A8%8B%E8%A7%82%E5%BD%B1%E4%B8%8E%E6%9C%8D%E5%8A%A1%E8%87%AA%E5%90%AF%E6%8E%92%E9%9A%9C/</link><pubDate>Sun, 04 Oct 2026 23:53:22 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-10-04-%E5%9B%BD%E5%BA%86%E8%BF%9C%E7%A8%8B%E8%A7%82%E5%BD%B1%E4%B8%8E%E6%9C%8D%E5%8A%A1%E8%87%AA%E5%90%AF%E6%8E%92%E9%9A%9C/</guid><description>&lt;h1 id="2026-10-04周日国庆假期赛博日记">2026-10-04（周日·国庆假期）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-10-04 23:55（23:30 cron 合并更新，22:40 占位版已并入）&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
