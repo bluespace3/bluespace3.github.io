@@ -2,12 +2,12 @@
 title: 'README-170HX-80G-PCIe4-解锁保姆教程'
 categories: ["硬件"]
 date: 2026-11-24T16:32:18+08:00
-lastmod: 2026-11-24T16:32:18+08:00
+lastmod: 2026-12-01T14:20:18+08:00
 draft: false
 ---
 # CMP 170HX 一步到位：80GB 显存 + PCIe Gen4 解锁保姆教程
 
-> 整理日期：2026-11-19 ｜ 素材已全部落盘在本目录（images/ 全量配图 + 4 份附录原文）
+> 整理日期：2026-11-19 ｜ 配图与附录全文已收录于本页尾部（附录 A–E）
 > 本教程 = 社区四条血脉（Kate 的 GA100VFI / dalzyu 的 pico-ga100vfi / CMPGlitch 烧写全记录 / EthanZhangCN 端到端手册）的合成实操版，实操判据全部来自真实跑通的记录（2026-11-15/16 实测：81920 MiB / 128 SM / Gen4 x16 24.7–26.3 GB/s）。
 
 ---
@@ -29,7 +29,9 @@ draft: false
 | PCIe | Gen1 x4（~0.85 GB/s） | Gen2 x4（~1.7 GB/s） | **Gen4 x16（实测 H2D 24.74 / D2H 26.34 GB/s）** |
 | 持久性 | — | 每次开机驱动补丁 | 熔丝永久 + 软件层每次开机自动 |
 
-最终验收凭证的样子见 `images/tests.png`（跑分成品的实测截图）。
+最终验收凭证的样子：
+
+![最终验收跑分](images/tests.png)
 
 ---
 
@@ -41,8 +43,8 @@ draft: false
 |---|---|---|---|---|---|
 | 1 | CMP 170HX 显卡 | **必须是 8GB 版**，`lspci -nn` 里显示 `10de:20c2` | 1 | 主角 | 二手 ~¥1800–2500 |
 | 2 | 毛刺板 | **Raspberry Pi Pico 2**（RP2350A）或 Pico 2 W / Waveshare RP2350 Plus-W（RP2350B） | 1 | 打电压毛刺开烧写窗 | ~¥30–60 |
-| 3 | 漆包线/细跳线 | 镀锡头，够焊 4 个点 | 4 根 | 接 I2C×2 + PEX_RST + GND | 几块钱 |
-| 4 | 烙铁 + 助焊剂 + 吸锡带 + 放大镜/显微镜 | 尖头，能焊 0402 | 1 套 | 卡背面焊 4 根线（必做）+ 电容 mod（要 Gen4 才做） | ¥100–300 |
+| 3 | **免焊探针平台**（汽车 ECU 升级款测电支架，一套六针） | 探针弹性接触卡背测试点，压接即可；含六根弹簧探针+支架 | 1 套 | **替代烙铁焊线**：顶住 I2C×2 + PEX_RST + GND 四个点 | ~¥20–40 |
+| 4 | 杜邦线（母对母/公对母） | 探针引出端 → Pico 引脚的连接 | 4 根 | 探针平台到 Pico 的 4 路信号 | 几块钱 |
 | 5 | 0402 去耦电容 | **0.22µF / 220nF, X7R, ≥6.3V**；实锤料号：三星 **CL05B224KO5NNNC** | **买 30–40 颗用 24 颗** | 补焊 PCIe lane 4–15 的 AC 耦合电容 → 恢复 x16 宽度 | ¥20 左右 |
 | 6 | Linux 主机 | 能 sudo；**要 Gen4 就必须：主板/CPU 的直插 x16 槽支持 16GT/s**（先 `lspci -vv` 查根端口 LnkCap） | 1 | 宿主 | 已有则 0 |
 | 7 | 电源 | 1× 8-pin CPU/EPS 线（走附赠矿卡转接线），300W 富余；被动散热卡**必须加装风扇** | — | 供电+散热 | — |
@@ -63,9 +65,11 @@ draft: false
 | 7 | nvidia-open **615.71.09** 用户态（libs+firmware） | 目标机包管理器装 | cmpunlocker 的前提。**⚠️ 千万别用 615.78.08——cmpunlocker 里 VERSION 第一行默认就是它，是坏的** |
 | 8 | （备用路线）`cmp.wiki` / Consensus-Protocol/cmp170hx wiki | 社区原理库 | 寄存器/熔丝地图 |
 
-主仓库克隆（国内走 gh-proxy，8118 代理也行）：
+主仓库克隆（直连 GitHub 即可；国内网络拉不动时用 gh-proxy 镜像）：
 ```bash
-git -c http.proxy=http://xxx.xxx.xxx.xxx:8118 clone https://github.com/EthanZhangCN/cmp170hx-final-crack.git
+git clone https://github.com/EthanZhangCN/cmp170hx-final-crack.git
+# 国内网络拉不动时改用镜像：
+# git clone https://gh-proxy.com/https://github.com/EthanZhangCN/cmp170hx-final-crack.git
 cd cmp170hx-final-crack
 git submodule update --init
 # 然后把 open-gpu-kernel-modules-615.71.09.tar.gz 放到：仓库根目录 和 cmpunlocker/driver/.build/
@@ -90,25 +94,36 @@ nvidia-smi --query-gpu=memory.total --format=csv   # 出厂 8192 MiB
 
 ---
 
-## 四、阶段 0：焊线 + 打毛刺进"金窗"（Goldilocks）
+## 四、阶段 0：免焊压接探针 + 打毛刺进"金窗"（Goldilocks）
 
 > 目的：用电压毛刺**临时**让熔丝控制器这次开机把控制行读成全 0（DSOV=0），拿到"读熔丝 + 烧熔丝"的权限。
 > ⚠️ 这个状态**一断电就没了**，它本身不产生任何永久改变；所有烧写必须在同一个上电窗口内完成。
 
-### 4.1 卡背面焊 4 根线（全程可逆，唯一定位靠图）
+### 4.1 探针平台压接 4 个点（免焊，全程可逆）
 
-| 信号 | 卡上焊点 | Pico 引脚 |
+**免焊路线**：用汽车 ECU 升级款**测电支架（免焊探针平台，一套六针）**替代烙铁焊线——
+弹簧探针顶住卡背测试点即可建立电气连接，完全不动卡上的焊盘，做完拔掉即复原。
+
+**要买的免焊探针平台长这样**（实物商品图）：
+
+![免焊探针平台实物图1](images/probe-platform-buy-1.jpg)
+
+![免焊探针平台实物图2](images/probe-platform-buy-2.jpg)
+
+> 拿到手后先认结构：弹簧探针端顶显卡背面的测试点，引出端（杜邦线）接 Pico 2 的 GP0/GP1/GP22/GND。
+
+| 信号 | 卡上触点 | Pico 引脚 |
 |---|---|---|
 | I2CC SDA | **Q808 上方的 pad** | GP0（物理 4 脚） |
 | I2CC SCL | **Q808 左下的 pad** | GP1（物理 5 脚） |
 | PEX_RST | **U809/U810 中间的 pad** | GP22（物理 30 脚） |
 | GND | 任意 GND 过孔 | GND（物理 3 脚） |
 
-**实物接线总览**（Pico 平放卡面，USB-C 朝下）：
+**实物接线总览**（Pico 平放卡面，USB-C 朝下；原图为焊接版，触点位置同样适用于探针压接——把"焊点"读成"探针顶住的点"即可）：
 
 ![实物接线总览](images/board-wiring-overview.jpg)
 
-**焊点特写**（Q808 找 SDA/SCL，U809/U810 中间找 PEX_RST）：
+**触点特写**（Q808 找 SDA/SCL，U809/U810 中间找 PEX_RST；即探针要顶住的位置）：
 
 ![焊点特写1](images/tap-points-closeup.jpg)
 
@@ -128,8 +143,9 @@ nvidia-smi --query-gpu=memory.total --format=csv   # 出厂 8192 MiB
 
 **红线（违反可能烧卡）：**
 - PEX_RST 是 **1.8V 网络，直连、禁串电阻**；固件只会拉低/释放，**绝不允许输出 3.3V 高电平**（任何改代码都不许破坏这个不变量）。
-- 每个焊点停留 ≤2 秒；显卡和 Pico 之间**直接接一根 GND 线**共地。
-- 不需要焊 NVVDD（正常编译用不到采样脚）。
+- 显卡和 Pico 之间**直接接一根 GND 线**共地；探针共地也走这条，不要借机箱/电源的地。
+- 不需要接 NVVDD（正常编译用不到采样脚）。
+- **探针压接纪律**：四根探针（六针里用四根）逐一顶牢测试点，先确认都"顶实"（用万用表蜂鸣档对到 Pico 引脚验证通路）再上电打毛刺；毛刺过程中探针不许滑动/松脱——一旦中途脱针，本次金窗作废，重打即可（毛刺本身可无限重试、无损）。
 
 ### 4.2 主机先把驱动踢干净（否则读不到卡）
 
@@ -178,6 +194,7 @@ DSOV_STATUS  0x00820084 == 0        ← 金窗核心
 CRC_STATUS   0x00820070 == 0x55
 PRIV_MASK    == 0xffffffff          ← PLM 全开
 ```
+⛔ **near-miss 反面判据（Allspark 补充，见附录 F1）**：`DSOV=0 但 CRC=0x00 且 PLM=0xfffffefe` 是深压区必产的**原子性近失**——只看 DSOV=0 就开烧 = 白烧窗口。三字段同判，缺一不发车；从任何污染态重试前先断电（warm 卡会漂移）。
 到这一步断电即回原样，卡无任何永久改变。**这个阶段多打几次很安全，放心练手。**
 
 ---
@@ -207,6 +224,8 @@ sudo python3 utils/ga100_ff.py burn --plan plan.json     # 默认 dry-run，一�
 ```
 逐行打印 `row <- record  当前 0x00000000`。
 
+> **进阶（可选但强烈推荐）：SW-IFF 行为级预演**——dry-run 只验"目标行是空的"，SW-IFF 把每条待烧值以**易失** IFF 记录写入（本 boot 有效、冷启即清、零永久风险），验证卡真的接受该值后**仍能枚举/训练链路/分配内存**（floorsweep 坏值当场暴露，不用烧完冷启才发现）。完整寄存器序列见**附录 F5**。三层递进：dry-run（验空行）→ SW-IFF（验行为）→ 真烧。想要完全可逆的解锁（零永久写）也可以全程 SW-IFF + 开机服务重放。
+
 ### ✅ 阶段 2 达成判据
 - 没有任何一行标 `★非空!`（有空行被占说明计划错，**停**，回阶段 1 重算）；`DSOV=0 / CRC=0x55` 仍然在线。
 
@@ -233,6 +252,10 @@ sudo python3 utils/ff_burn_flow.py run --bdf 0000:2f:00.0 --single
 - 记录格式 32 位：`(data<<16)|(block<<6)|chain`，写口 **`FUSEWDATA 0x0082000C`**。
 
 **烧写窗前提（工具每次写前自查，心里有个数）**：FUSECTRL=IDLE、CRC=0x55、DSOV=0、SBFE=0、EFP=1、FUSEWDATA_PLM/FUSECTRL_PLM=全开、DEBUGCTRL.RWL=0、目标行全空。
+
+> **开步仪式（Allspark 补充，见附录 F3）**：金窗到手后先 resense（`reg w 0x820000 3`，把熔丝默认重载进影子、烧写从干净基线开始），**再**清 SBFE（0x821108 bit30→0）——顺序反了会被 resense 冲掉（清了等于没清）。resense 后复查 EN_PROGRAM=1 / DIS_PROGRAM=0。
+
+> **RIR 双布局防呆（Allspark，四块历史砖总根因，见附录 F4）**：每个 CMD_WRITE 前①回读 DEBUGCTRL 确认 RWL；②payload 按 FF/RIR 两种布局各解一遍，非意图布局若解出指向 row 0–7 的活记录立即 abort；③写点选主行读 `0xFFFFFFFF` 的空地址（FUSEWDATA 是 delta，子集 payload 烧不坏 cell，自带保险）；④写完在实际 macro 里回读。
 
 **实测红线（全是别人踩出来的血坑，逐条背）**：
 1. 写口是 `0x0082000C`，**不是**读口 `0x00820008`——写错口会"静默成功、回读全 0、记录丢失"。
@@ -344,6 +367,7 @@ setpci -s <卡BDF>  CAP_EXP+12.w        # 读 0x1104 = Gen4 x16 训练成功
 | 金窗打完 DSOV 又变 1 | 中途 PEX_RST/驱动加载 | 卸干净再打，一个窗口烧完 |
 | 显示 80GiB 一碰就崩 | 只改几何没验证/L2 别名幻觉 | 全量 fill/verify；8G 卡用真烧熔丝路线 |
 | 烧完还 5GT/s | 驱动 boot 后回锁 | Gen3 走 post-GSP+分阶训练；Gen4 走 setpci 硬 retrain |
+| 烧后卡不上来、`GFW_BOOT=0x1` | **0x1 ≠ 死卡**（FWSEC 失败标记，POST 正常的卡也写） | 先查 FB 是否 train（LMR 0x00100ce0）+ BAR0 是否响应；有烧前 dump 可重入金窗用高地址 FF 逐条撤销错烧（PCIe 先撤、FBP 后撤）→ 附录 F2 |
 | Gen4 训不上 | 固件拒 RM API / 主板只到 Gen3 / 没焊电容 | 用 setpci retrain；查根端口 LnkCap；先补电容 |
 | 转 A100 后卡 VGA 灯 | 平台 BAR 窗口不够 128G | Above4G+MMIO≥128G；不行就 CH341A 回写 |
 | MMU 风暴/no devices | Xid 45/154 残留 | 软 reboot 一次无效→**拔电 ≥30s** 再上电，等 3–5 分钟别狂重启 |
@@ -355,7 +379,7 @@ setpci -s <卡BDF>  CAP_EXP+12.w        # 读 0x1104 = Gen4 x16 训练成功
 
 ---
 
-## 十三、附录与素材索引（本目录内）
+## 十三、附录与素材索引（见本页附录 A–F）
 
 | 文件 | 内容 |
 |---|---|
@@ -364,8 +388,9 @@ setpci -s <卡BDF>  CAP_EXP+12.w        # 读 0x1104 = Gen4 x16 训练成功
 | `附录-Gen4研究.md` | Gen4 全部死路与活路（E1–E4 实验档案） |
 | `附录-Gen4-retrain原理.md` | 为什么必须硬件 retrain + MAGIC_D 四位逐位归因 + A100 寄存器对照 |
 | `附录-PCIe-x16电容改装.md` | 24 电容作业指导（料号、焊盘位置、检查清单） |
+| **`附录-Allspark社区总纲增量.md`** | **社区总纲交叉蒸馏（12-01 新增）**：near-miss 三字段判读 / GFW_BOOT=0x1 重判 / resense 开步 / RIR 双布局防呆 / SW-IFF 行为级预演 / 转 A100 后实用层（InfoROM 嫁接、P-state 省电、mclk 超频）/ 红线新增 / 无法解锁清单 / 硅抽奖统计 |
 | `images/`（10 张） | 接线总览/焊点特写×2/接线示意/时序图/判定流程/波形图/社区实拍/遥测截图/跑分凭证 tests.png |
 
 **上游权威源**：EthanZhangCN/cmp170hx-final-crack（主手册）· dalzyu/pico-ga100vfi · kate-land/ga100vfi（blog.kate.land 原理博文）· sayhellotojungle/esp32-ga100vfi（ESP32-S3 替代毛刺板，同样实卡验证）· Consensus-Protocol/cmp170hx wiki（55 页技术库）· douyamv/douyamv-170hx-80g（80G 方案编号库+硬件操作规程）· blog.kkk.rs 68/71（10G 版折叠死案中文原始调查）
 
-**本机立场备忘**（生产卡提醒）：这套操作会吃掉生产 vLLM 的双卡窗口；FF 不可逆，建议先拿一张卡当"试验田"烧通全流程、跑一夜 memtest 再动生产卡；烧完的卡若进生产，先跑本项目既有 ECC/Xid 监控观察至少一周。
+**最后一条建议**：FF 不可逆，第一次做务必先拿一张**不承担重要任务的卡**当"试验田"烧通全流程、跑一夜 memtest（`memtester` / CUDA memtest 均可）；确认稳定后再考虑动在役卡，进生产前观察 ECC/Xid 日志至少一周。
