@@ -1,4 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 03 Dec 2026 23:52:58 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-03-QTC勘误实测与双币切卡落地</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-03-qtc%E5%8B%98%E8%AF%AF%E5%AE%9E%E6%B5%8B%E4%B8%8E%E5%8F%8C%E5%B8%81%E5%88%87%E5%8D%A1%E8%90%BD%E5%9C%B0/</link><pubDate>Thu, 03 Dec 2026 23:52:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-03-qtc%E5%8B%98%E8%AF%AF%E5%AE%9E%E6%B5%8B%E4%B8%8E%E5%8F%8C%E5%B8%81%E5%88%87%E5%8D%A1%E8%90%BD%E5%9C%B0/</guid><description>&lt;h1 id="2026-12-03周四赛博日记">2026-12-03（周四）赛博日记&lt;/h1>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 04 Dec 2026 23:54:00 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-04-Qwen4-35B转正实测与GLM密钥换血</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-04-qwen4-35b%E8%BD%AC%E6%AD%A3%E5%AE%9E%E6%B5%8B%E4%B8%8Eglm%E5%AF%86%E9%92%A5%E6%8D%A2%E8%A1%80/</link><pubDate>Fri, 04 Dec 2026 23:54:00 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-04-qwen4-35b%E8%BD%AC%E6%AD%A3%E5%AE%9E%E6%B5%8B%E4%B8%8Eglm%E5%AF%86%E9%92%A5%E6%8D%A2%E8%A1%80/</guid><description>&lt;h1 id="2026-12-04周五赛博日记">2026-12-04（周五）赛博日记&lt;/h1>
+&lt;h2 id="核心工作">核心工作&lt;/h2>
+&lt;h3 id="-mac-本机">🏠 Mac 本机&lt;/h3>
+&lt;p>&lt;strong>Qwen4-35B-A3B（NVFP4）本地转正：架构摸底、MTP 三轮 A/B 与重启纪律&lt;/strong>&lt;/p>
+&lt;ul>
+&lt;li>立项：研究 Qwen4-35B-A3B-NVFP4（ModelScope RadixArk）能否本地跑起来——先不停矿，真正需要时才单独摘对应显卡，不整批停&lt;/li>
+&lt;li>架构结论：&lt;code>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&lt;/code>＝Qwen3.8-Flash-Next 同款——40 层 = 10×(3×GDN 线性注意力 + 1×QSA 稀疏注意力)，每块接 MoE；35B 总参 / 3B 激活（256 专家 top-8+1 共享）+ 20B PLE n-gram 嵌入 + 2B MTP&lt;/li>
+&lt;li>量化口径：仅 routed experts 走 NVFP4 W4A4（30,720 个线性层）；PLE 表 FP8-E4M3；注意力/GDN/共享专家/router/vision/MTP 全 BF16 原样（1,258 张量未动）；KV cache 不量化&lt;/li>
+&lt;li>大坑与对策：PLE 20B 表官方路要驻 host RAM（约 20.5GB）而本机可见 RAM 15G 走不通——fork 现成的 GDS/mmap 直读盘技术栈（ple_gds、vllm_ple_mmap）大概率可平移；46.9GB 权重下到 nvme1（ModelScope 直连）&lt;/li>
+&lt;li>MTP 接受率 A/B（起因：面板显示草稿均长 2.5、接受率 50.1%，问能否提高 → k=4 与 k=2 各测一轮；同口径窗口：生产全停、独立 :8765 实例、变量仅 num_speculative_tokens）：
+&lt;ul>
+&lt;li>K=2：两点斜率 decode 178.0 t/s｜MAL 2.22｜token 接受率 61.2%｜63°C/190W&lt;/li>
+&lt;li>K=3（现役）：164.7 t/s｜MAL 2.46｜48.7%｜65°C/258W（功率尖峰，瞬态）&lt;/li>
+&lt;li>K=4：152.4 t/s｜MAL 2.58｜39.5%｜64°C/183W&lt;/li>
+&lt;li>prefill 三轮 13959 / 14474 / 14687 t/s 基本不受 K 影响（对照干净）&lt;/li>
+&lt;li>锚点校验成立：K=3 本次 164.7 vs 当日早间 168.5（同口径），-2.3%，三轮可比&lt;/li>
+&lt;li>口径反转必须交代：引擎 loggers 10s 窗「Avg generation throughput」排名 K3(102.9)&amp;gt;K4(91.6)&amp;gt;K2(85.1) 是窗口污染假象（窗内混入空窗/冷段），真排名以两点斜率 K2&amp;gt;K3&amp;gt;K4&lt;/li>
+&lt;li>生产按现役 spec=3 恢复核验：18:37:51 ready、:8000 HTTP 200、GPU1 59.8G、kmine 正常、停矿旗已撤、无残留 bench 进程——本会话就跑在恢复后的生产上；K 档取舍数据已交付用户决策&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>上游 inefficiency（记录不动手）：vLLM 0.32 qwen4_exp QSA 注意力草稿解码每步重建元数据（日志实锤），修它要升 vLLM 版本而 0.32 venv 是物理拷贝，不值得&lt;/li>
+&lt;li>qwen4 重启纪律（本次血的教训，入技能卡）：落旗 /tmp/kmine-paused → stop kmine → 重启 qwen4 → ready → card-guard apply → start kmine → 撤旗，否则 epoch-guard 窗口期抢卡；挖矿自动恢复任务同步修改——170HX 正在推理时不恢复该卡挖矿、且不影响其他卡&lt;/li>
+&lt;li>面板遗留：GPU1（CMP 170HX）点停矿按钮输密码后未空出显卡的问题同会话排查&lt;/li>
+&lt;/ul>
+&lt;p>&lt;strong>GLM coding key 过期换血，全链路恢复&lt;/strong>&lt;/p></description></item><item><title>2026-12-03-QTC勘误实测与双币切卡落地</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-03-qtc%E5%8B%98%E8%AF%AF%E5%AE%9E%E6%B5%8B%E4%B8%8E%E5%8F%8C%E5%B8%81%E5%88%87%E5%8D%A1%E8%90%BD%E5%9C%B0/</link><pubDate>Thu, 03 Dec 2026 23:52:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-03-qtc%E5%8B%98%E8%AF%AF%E5%AE%9E%E6%B5%8B%E4%B8%8E%E5%8F%8C%E5%B8%81%E5%88%87%E5%8D%A1%E8%90%BD%E5%9C%B0/</guid><description>&lt;h1 id="2026-12-03周四赛博日记">2026-12-03（周四）赛博日记&lt;/h1>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-mac-本机">🏠 Mac 本机&lt;/h3>
 &lt;p>&lt;strong>QTC/PRL 双币实测：11-21 横评勘误翻案，三张 RTX + 3070 切 QTC&lt;/strong>&lt;/p>
@@ -5798,7 +5822,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;/li>
 &lt;/ul>
 &lt;h2 id="待办事项">待办事项&lt;/h2>
-&lt;p>进行中的任务：&lt;/p></description></item><item><title>2026-04-22赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-22%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-22%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-04-22-赛博日记">2026-04-22 赛博日记&lt;/h1>
+&lt;p>进行中的任务：&lt;/p></description></item><item><title>2026-04-22-火山TTS选型与远程同步排障</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-22-%E7%81%AB%E5%B1%B1tts%E9%80%89%E5%9E%8B%E4%B8%8E%E8%BF%9C%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%8E%92%E9%9A%9C/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-22-%E7%81%AB%E5%B1%B1tts%E9%80%89%E5%9E%8B%E4%B8%8E%E8%BF%9C%E7%A8%8B%E5%90%8C%E6%AD%A5%E6%8E%92%E9%9A%9C/</guid><description>&lt;h1 id="2026-04-22-赛博日记">2026-04-22 赛博日记&lt;/h1>
 &lt;h2 id="对话与知识">对话与知识&lt;/h2>
 &lt;h3 id="火山引擎tts咨询">火山引擎TTS咨询&lt;/h3>
 &lt;ul>
@@ -5817,7 +5841,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>5,000-10,000次/月：4.5元/千次&lt;/li>
 &lt;li>
 &lt;blockquote>
-&lt;p>10,000次/月：更优惠价格&lt;/p></description></item><item><title>2026-04-23赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-23%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-23%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h3 id="2026-04-23-赛博日记">2026-04-23 赛博日记&lt;/h3>
+&lt;p>10,000次/月：更优惠价格&lt;/p></description></item><item><title>2026-04-23-SSH端口诊断与日记补生成</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-23-ssh%E7%AB%AF%E5%8F%A3%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%97%A5%E8%AE%B0%E8%A1%A5%E7%94%9F%E6%88%90/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-23-ssh%E7%AB%AF%E5%8F%A3%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%97%A5%E8%AE%B0%E8%A1%A5%E7%94%9F%E6%88%90/</guid><description>&lt;h3 id="2026-04-23-赛博日记">2026-04-23 赛博日记&lt;/h3>
 &lt;h4 id="工作总结">工作总结&lt;/h4>
 &lt;ul>
 &lt;li>智能收藏每日回顾脚本执行完成，处理 2 个文件。&lt;/li>
@@ -5830,7 +5854,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;h4 id="下一步计划">下一步计划&lt;/h4>
 &lt;ul>
 &lt;li>网络稳定后，手动执行同步脚本 &lt;code>memory/sync-cyber-diary.sh&lt;/code> 完成远程备份。&lt;/li>
-&lt;/ul></description></item><item><title>2026-04-24赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-24%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-24%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-04-24-赛博日记">2026-04-24 赛博日记&lt;/h1>
+&lt;/ul></description></item><item><title>2026-04-24-agent-browser技能安装与收藏回顾</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-24-agent-browser%E6%8A%80%E8%83%BD%E5%AE%89%E8%A3%85%E4%B8%8E%E6%94%B6%E8%97%8F%E5%9B%9E%E9%A1%BE/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-24-agent-browser%E6%8A%80%E8%83%BD%E5%AE%89%E8%A3%85%E4%B8%8E%E6%94%B6%E8%97%8F%E5%9B%9E%E9%A1%BE/</guid><description>&lt;h1 id="2026-04-24-赛博日记">2026-04-24 赛博日记&lt;/h1>
 &lt;h2 id="核心事件与工作记录">核心事件与工作记录&lt;/h2>
 &lt;ul>
 &lt;li>智能收藏回顾：脚本成功执行，检测到 2 个文件需要回顾（20260310-001.md, 20260310-002.md）。&lt;/li>
@@ -5841,7 +5865,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;ul>
 &lt;li>保持系统整洁：定期清理临时日志和未跟踪文件对保持工作流高效至关重要。&lt;/li>
 &lt;li>同步失败处理：SSH连接超时是目前远程部署的主要阻碍，需排查网络或服务器端 SSH 配置。&lt;/li>
-&lt;/ul></description></item><item><title>2026-04-25赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-25%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-25%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-04-25-赛博日记">2026-04-25 赛博日记&lt;/h1>
+&lt;/ul></description></item><item><title>2026-04-25-每周教程同步与SSH超时排查</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-25-%E6%AF%8F%E5%91%A8%E6%95%99%E7%A8%8B%E5%90%8C%E6%AD%A5%E4%B8%8Essh%E8%B6%85%E6%97%B6%E6%8E%92%E6%9F%A5/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-25-%E6%AF%8F%E5%91%A8%E6%95%99%E7%A8%8B%E5%90%8C%E6%AD%A5%E4%B8%8Essh%E8%B6%85%E6%97%B6%E6%8E%92%E6%9F%A5/</guid><description>&lt;h1 id="2026-04-25-赛博日记">2026-04-25 赛博日记&lt;/h1>
 &lt;h2 id="核心事件与工作记录">核心事件与工作记录&lt;/h2>
 &lt;ul>
 &lt;li>教程同步：成功完成每周 OpenClaw 教程同步，生成 Markdown 文档并记录版本号。&lt;/li>
@@ -5852,7 +5876,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;ul>
 &lt;li>服务器连接：SSH Banner exchange 超时问题持续，建议在服务器侧检查 SSH 配置或防火墙规则。&lt;/li>
 &lt;li>任务跟进：自动化任务执行记录清晰，但同步层的稳定性需要加强。&lt;/li>
-&lt;/ul></description></item><item><title>2026-04-26赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-26%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-26%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-04-26-赛博日记">2026-04-26 赛博日记&lt;/h1>
+&lt;/ul></description></item><item><title>2026-04-26-收藏回顾闭环与自动化巡检</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-26-%E6%94%B6%E8%97%8F%E5%9B%9E%E9%A1%BE%E9%97%AD%E7%8E%AF%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B7%A1%E6%A3%80/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-04-26-%E6%94%B6%E8%97%8F%E5%9B%9E%E9%A1%BE%E9%97%AD%E7%8E%AF%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B7%A1%E6%A3%80/</guid><description>&lt;h1 id="2026-04-26-赛博日记">2026-04-26 赛博日记&lt;/h1>
 &lt;h2 id="核心事件与工作记录">核心事件与工作记录&lt;/h2>
 &lt;ul>
 &lt;li>任务执行：智能收藏每日回顾脚本执行成功，继续维护学习任务与回顾闭环。&lt;/li>
