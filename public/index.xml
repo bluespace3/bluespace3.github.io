@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>蓝色空间号</title><link>https://bluespace.eu.org/</link><description>Recent content on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Mon, 14 Dec 2026 23:55:45 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-14-三次掉电定案与架构审计攻坚</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-14-%E4%B8%89%E6%AC%A1%E6%8E%89%E7%94%B5%E5%AE%9A%E6%A1%88%E4%B8%8E%E6%9E%B6%E6%9E%84%E5%AE%A1%E8%AE%A1%E6%94%BB%E5%9D%9A/</link><pubDate>Mon, 14 Dec 2026 23:55:45 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-14-%E4%B8%89%E6%AC%A1%E6%8E%89%E7%94%B5%E5%AE%9A%E6%A1%88%E4%B8%8E%E6%9E%B6%E6%9E%84%E5%AE%A1%E8%AE%A1%E6%94%BB%E5%9D%9A/</guid><description>&lt;h1 id="2026-12-14周一赛博日记"&gt;2026-12-14（周一）赛博日记&lt;/h1&gt;
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>蓝色空间号</title><link>https://bluespace.eu.org/</link><description>Recent content on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 15 Dec 2026 23:54:30 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-15-3070收益扫档与5070Ti盒装验真</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-15-3070%E6%94%B6%E7%9B%8A%E6%89%AB%E6%A1%A3%E4%B8%8E5070ti%E7%9B%92%E8%A3%85%E9%AA%8C%E7%9C%9F/</link><pubDate>Tue, 15 Dec 2026 23:54:30 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-15-3070%E6%94%B6%E7%9B%8A%E6%89%AB%E6%A1%A3%E4%B8%8E5070ti%E7%9B%92%E8%A3%85%E9%AA%8C%E7%9C%9F/</guid><description>&lt;h1 id="2026-12-15周二赛博日记"&gt;2026-12-15（周二）赛博日记&lt;/h1&gt;
+&lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
+&lt;h3 id="-mac-本机hermes"&gt;🏠 Mac 本机（Hermes）&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;3070 挖矿机收益最大化扫档：三轮频率扫描进行中，落档方案已备齐&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;任务起底：给 3070 那台 Windows 开启挖矿并降压超频，锁定收益最大化频率作为默认启动档（不止能耗比、要收益最大化）；起始态 3070 完全空闲（无矿工进程、util 0%、11.9W、P8 空闲态），两套自启并存——Kryptex App 托管任务 Ready、手动 qtc-mine 已 Disabled（主会话 120 条消息）&lt;/li&gt;
+&lt;li&gt;权限定案：ssh 会话是提权管理员，NVML 钉频实测可用——12-12 的「无权限」实为 Limited 任务上下文，手动路线完全可用；Kryptex App 22:43 被用户主动退出（App 托管矿工 3.9.6 版本），但 Run 键 + 两条 KryptexElevationV2 登录任务仍在、下次登录会回流接管（App 内「开机自启」os_startup=None 未开）——落档后计划先备份再禁 Run 键与任务，防 App 回流抢卡&lt;/li&gt;
+&lt;li&gt;第一轮（核心/显存）：显存 7001 vs 810 算力相同（61.17T）但 +6W——显存 810 确认最优（纯省 6W、零算力损失，与 QTC 结论一致），扫完最后一档 6001 后第一轮收官；核心 1500 vs 1350 净差为正但小、≥1650 撞墙——撞墙态下真杠杆是 VF offset&lt;/li&gt;
+&lt;li&gt;第二轮（offset，固定 1500/810 与 2100/810 两线各扫）：+300 档矿工死亡（API listener 消失），与 12-06 QTC +400 死、+200 长窗 FAIL 同族；SRB watchdog 会自愈、扫档器 finally 完成频率还原后才 Traceback 退出——还需确认矿工进程与驱动错误并恢复&lt;/li&gt;
+&lt;li&gt;第三轮已启动（约 13.5 分钟/轮），+250 档有再次炸驱动风险；当前已见最好数据点：+150 档 71.56T @ 123W&lt;/li&gt;
+&lt;li&gt;持久化方案：默认启动频率写进 &lt;code&gt;start-prl.bat&lt;/code&gt;（lmc/lgc）；VF offset 走不了 nvidia-smi（无该功能）——bat 改调 python 辅助脚本 &lt;code&gt;nvml_offset.py&lt;/code&gt; 设 P5 offset，脚本已写好；PRL 下 +200 需 ≥1h 热态 soak，长窗验证脚本一并备好&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;PNY RTX 5070 Ti 盒装验真（未拆封、非本机的卡）：可核 5 项全过、无假货特征&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>2026-12-14-三次掉电定案与架构审计攻坚</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-14-%E4%B8%89%E6%AC%A1%E6%8E%89%E7%94%B5%E5%AE%9A%E6%A1%88%E4%B8%8E%E6%9E%B6%E6%9E%84%E5%AE%A1%E8%AE%A1%E6%94%BB%E5%9D%9A/</link><pubDate>Mon, 14 Dec 2026 23:55:45 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-14-%E4%B8%89%E6%AC%A1%E6%8E%89%E7%94%B5%E5%AE%9A%E6%A1%88%E4%B8%8E%E6%9E%B6%E6%9E%84%E5%AE%A1%E8%AE%A1%E6%94%BB%E5%9D%9A/</guid><description>&lt;h1 id="2026-12-14周一赛博日记"&gt;2026-12-14（周一）赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-mac-本机hermes"&gt;🏠 Mac 本机（Hermes）&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;12-13 晚三连掉电定案：硬件级瞬时掉电，根因指向供电硬件&lt;/strong&gt;&lt;/p&gt;
@@ -6045,7 +6057,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;li&gt;主会话经历 6 小时连续错误，后自行恢复&lt;/li&gt;
 &lt;li&gt;记忆整理和回家通知等 cron 任务正常隔离运行&lt;/li&gt;
 &lt;li&gt;暴露了心跳错误缺少告警的问题&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>2026-07-08赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-08-赛博日记"&gt;2026-07-08 赛博日记&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>2026-07-08-代办31项推送与心跳长错排查</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-08-%E4%BB%A3%E5%8A%9E31%E9%A1%B9%E6%8E%A8%E9%80%81%E4%B8%8E%E5%BF%83%E8%B7%B3%E9%95%BF%E9%94%99%E6%8E%92%E6%9F%A5/</link><pubDate>Thu, 09 Jul 2026 00:00:32 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-08-%E4%BB%A3%E5%8A%9E31%E9%A1%B9%E6%8E%A8%E9%80%81%E4%B8%8E%E5%BF%83%E8%B7%B3%E9%95%BF%E9%94%99%E6%8E%92%E6%9F%A5/</guid><description>&lt;h1 id="2026-07-08-赛博日记"&gt;2026-07-08 赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-代办任务推送"&gt;📋 代办任务推送&lt;/h3&gt;
 &lt;ul&gt;
@@ -6094,7 +6106,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;li&gt;智能收藏回顾 2 篇 AI 测试相关文章&lt;/li&gt;
 &lt;li&gt;主会话心跳错误持续，需进一步排查模型 API 稳定性&lt;/li&gt;
 &lt;li&gt;回家通知系统运转正常&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>2026-07-05赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-05%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Mon, 06 Jul 2026 23:59:54 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-05%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-05-赛博日记"&gt;2026-07-05 赛博日记&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>2026-07-05-一加Ace5配对网关与回家通知</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-05-%E4%B8%80%E5%8A%A0ace5%E9%85%8D%E5%AF%B9%E7%BD%91%E5%85%B3%E4%B8%8E%E5%9B%9E%E5%AE%B6%E9%80%9A%E7%9F%A5/</link><pubDate>Mon, 06 Jul 2026 23:59:54 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-05-%E4%B8%80%E5%8A%A0ace5%E9%85%8D%E5%AF%B9%E7%BD%91%E5%85%B3%E4%B8%8E%E5%9B%9E%E5%AE%B6%E9%80%9A%E7%9F%A5/</guid><description>&lt;h1 id="2026-07-05-赛博日记"&gt;2026-07-05 赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-android-设备配对一加-ace-5"&gt;📱 Android 设备配对：一加 Ace 5&lt;/h3&gt;
 &lt;ul&gt;
@@ -6132,7 +6144,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;ul&gt;
 &lt;li&gt;一加 Ace 5 成功配对到 OpenClaw Gateway，解决了密码和地址配置缺失问题&lt;/li&gt;
 &lt;li&gt;日常自动化任务正常运转&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>2026-07-02赛博日记</title><link>https://bluespace.eu.org/post/openclaw/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 05 Jul 2026 23:59:07 +0800</pubDate><guid>https://bluespace.eu.org/post/openclaw/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-02-赛博日记"&gt;2026-07-02 赛博日记&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>2026-07-02-Colima磁盘满救回与隧道断链定位</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-02-colima%E7%A3%81%E7%9B%98%E6%BB%A1%E6%95%91%E5%9B%9E%E4%B8%8E%E9%9A%A7%E9%81%93%E6%96%AD%E9%93%BE%E5%AE%9A%E4%BD%8D/</link><pubDate>Sun, 05 Jul 2026 23:59:07 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-02-colima%E7%A3%81%E7%9B%98%E6%BB%A1%E6%95%91%E5%9B%9E%E4%B8%8E%E9%9A%A7%E9%81%93%E6%96%AD%E9%93%BE%E5%AE%9A%E4%BD%8D/</guid><description>&lt;h1 id="2026-07-02-赛博日记"&gt;2026-07-02 赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-本地服务修复nextcloud--colima"&gt;🔧 本地服务修复：Nextcloud + Colima&lt;/h3&gt;
 &lt;ul&gt;
@@ -6180,7 +6192,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;li&gt;Nextcloud + Colima 服务全线恢复，配置了开机自启&lt;/li&gt;
 &lt;li&gt;排查了 mm.skyspace.eu.org 域名不通的问题，根因是 Tailscale 隧道断裂&lt;/li&gt;
 &lt;li&gt;日常自动化任务正常运转&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>2026-07-02赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 05 Jul 2026 23:59:07 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-02-赛博日记"&gt;2026-07-02 赛博日记&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>2026-07-02赛博日记</title><link>https://bluespace.eu.org/post/openclaw/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 05 Jul 2026 23:59:07 +0800</pubDate><guid>https://bluespace.eu.org/post/openclaw/2026-07-02%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-02-赛博日记"&gt;2026-07-02 赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-本地服务修复nextcloud--colima"&gt;🔧 本地服务修复：Nextcloud + Colima&lt;/h3&gt;
 &lt;ul&gt;
@@ -6266,7 +6278,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;ul&gt;
 &lt;li&gt;一加 Ace 5 成功配对到 OpenClaw Gateway，解决了密码和地址配置缺失问题&lt;/li&gt;
 &lt;li&gt;日常自动化任务正常运转&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>2026-07-04赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-04%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sat, 04 Jul 2026 23:59:20 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-04%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-07-04-赛博日记"&gt;2026-07-04 赛博日记&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>2026-07-04-小时级健康巡检与指标留档</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-04-%E5%B0%8F%E6%97%B6%E7%BA%A7%E5%81%A5%E5%BA%B7%E5%B7%A1%E6%A3%80%E4%B8%8E%E6%8C%87%E6%A0%87%E7%95%99%E6%A1%A3/</link><pubDate>Sat, 04 Jul 2026 23:59:20 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-04-%E5%B0%8F%E6%97%B6%E7%BA%A7%E5%81%A5%E5%BA%B7%E5%B7%A1%E6%A3%80%E4%B8%8E%E6%8C%87%E6%A0%87%E7%95%99%E6%A1%A3/</guid><description>&lt;h1 id="2026-07-04-赛博日记"&gt;2026-07-04 赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-07-04 23:58&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="-今日概要"&gt;📝 今日概要&lt;/h2&gt;
@@ -6283,7 +6295,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id="-今日待办完成"&gt;✅ 今日待办完成&lt;/h2&gt;
-&lt;p&gt;暂无记录&lt;/p&gt;</description></item><item><title>2026-07-01赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-01%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Wed, 01 Jul 2026 23:56:00 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-01%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年07月01日-赛博日记"&gt;2026年07月01日 赛博日记&lt;/h1&gt;
+&lt;p&gt;暂无记录&lt;/p&gt;</description></item><item><title>2026-07-01-AI裁判三Bug围剿与用例入库重构</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-01-ai%E8%A3%81%E5%88%A4%E4%B8%89bug%E5%9B%B4%E5%89%BF%E4%B8%8E%E7%94%A8%E4%BE%8B%E5%85%A5%E5%BA%93%E9%87%8D%E6%9E%84/</link><pubDate>Wed, 01 Jul 2026 23:56:00 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-07-01-ai%E8%A3%81%E5%88%A4%E4%B8%89bug%E5%9B%B4%E5%89%BF%E4%B8%8E%E7%94%A8%E4%BE%8B%E5%85%A5%E5%BA%93%E9%87%8D%E6%9E%84/</guid><description>&lt;h1 id="2026年07月01日-赛博日记"&gt;2026年07月01日 赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-07-01 23:55:01&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="-今日概要"&gt;📝 今日概要&lt;/h2&gt;
