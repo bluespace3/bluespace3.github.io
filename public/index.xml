@@ -1,5 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>蓝色空间号</title><link>https://bluespace.eu.org/</link><description>Recent content on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 22 Dec 2026 23:54:07 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-22-拼团0402验证与用例数据前置展开</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-22-%E6%8B%BC%E5%9B%A20402%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%94%A8%E4%BE%8B%E6%95%B0%E6%8D%AE%E5%89%8D%E7%BD%AE%E5%B1%95%E5%BC%80/</link><pubDate>Tue, 22 Dec 2026 23:54:07 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-22-%E6%8B%BC%E5%9B%A20402%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%94%A8%E4%BE%8B%E6%95%B0%E6%8D%AE%E5%89%8D%E7%BD%AE%E5%B1%95%E5%BC%80/</guid><description>&lt;h1 id="2026-12-22周二赛博日记"&gt;2026-12-22（周二）赛博日记&lt;/h1&gt;
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>蓝色空间号</title><link>https://bluespace.eu.org/</link><description>Recent content on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 23:54:16 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-23-PEARL价格监控上线与拼团主从核对</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-23-pearl%E4%BB%B7%E6%A0%BC%E7%9B%91%E6%8E%A7%E4%B8%8A%E7%BA%BF%E4%B8%8E%E6%8B%BC%E5%9B%A2%E4%B8%BB%E4%BB%8E%E6%A0%B8%E5%AF%B9/</link><pubDate>Wed, 23 Dec 2026 23:54:16 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-23-pearl%E4%BB%B7%E6%A0%BC%E7%9B%91%E6%8E%A7%E4%B8%8A%E7%BA%BF%E4%B8%8E%E6%8B%BC%E5%9B%A2%E4%B8%BB%E4%BB%8E%E6%A0%B8%E5%AF%B9/</guid><description>&lt;h1 id="2026-12-23周三赛博日记"&gt;2026-12-23（周三）赛博日记&lt;/h1&gt;
+&lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
+&lt;h3 id="-claude-code-工作记录"&gt;💻 Claude Code 工作记录&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;素材在位：claude_2026-12-23.md 22:11 落盘（3649B，Claude 0 / Cursor 7，共 7 会话 160 条消息）——全部为自动兜底摘要（标注「未调用 LLM」），颗粒度较粗，本节按兜底结论实记&lt;/li&gt;
+&lt;li&gt;项目X（测试平台线）6 会话当日时间线：
+&lt;ul&gt;
+&lt;li&gt;10:13（32 条，3 轮）：快照恢复告警诊断——「暂无快照 + blocked during restore (no-op, fake success)」与后台探测结论一致&lt;/li&gt;
+&lt;li&gt;11:36（122 条，14 轮）：拼团商品管理页规格细读（测试后台 commodity-management/pin-tuan 页面，对齐展示规格细节）&lt;/li&gt;
+&lt;li&gt;14:48（16 条，2 轮）：整理成可直接转发的文档&lt;/li&gt;
+&lt;li&gt;16:39（6 条，1 轮）：查找 testd 环境对应的手工库配置信息&lt;/li&gt;
+&lt;li&gt;17:18（27 条，1 轮）：检索结论整理&lt;/li&gt;
+&lt;li&gt;17:34（10 条，1 轮）：主从数据一致性核对——结论「不一致：主从根本没有这张表」&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;项目Y（AI 用例数据线）1 会话：11:34（150 条，9 轮）：MyGA 代码核实完成，确认两个关键点（兜底摘要未展开细节）——今日最大单会话&lt;/li&gt;
+&lt;li&gt;遗留跟进：需求 &lt;code&gt;1157514870001217886&lt;/code&gt; 生成用例试跑结果仍未见回写（今日素材无相关快照）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="-mac-本机hermes"&gt;🏠 Mac 本机（Hermes）&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;hermes_2026-12-23.md 缺档第七日（最后一份仍是 12-16 的 16560B）——hermes 晚间同步线持续静默&lt;/li&gt;
+&lt;li&gt;硬件保活巡检连续第二日整日无落地：本轮 git pull 显示「Already up to date」，远端最后硬件提交仍是 12-21 深夜 1884a46（7876 补本 boot 28.5h 混跑零 Xid 实况）——Mac 侧晨间硬件巡检与晚间 hermes 同步两线持续全哑，维持昨日判断：已无法区分「整机离线」与「推送链路故障」，建议人工核查 Mac 状态&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="自动化运行"&gt;自动化运行&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;diary-hive 23:48（本篇）：git pull origin main → Already up to date（远端 12-23 无新提交）；赛博日记/ 下无 2026-12-23 开头文件 → 新建本篇&lt;/li&gt;
+&lt;li&gt;PEARL 价格监控升级上线（飞书私聊用户需求，凌晨 01:01~01:14 网关会话落地）：
+&lt;ul&gt;
+&lt;li&gt;需求：监控追踪 PEARL（珍珠币）价格，每天早上 8 点刷新，突破 $1.5 上/下沿分别提醒&lt;/li&gt;
+&lt;li&gt;cron 改造：既有 pearl-price-monitor（原周五 06:00 CoinGecko 周报）→ &lt;code&gt;0 8 * * *&lt;/code&gt; Asia/Shanghai 每日报；投递不变（announce → 飞书私聊）&lt;/li&gt;
+&lt;li&gt;脚本重写（入口 scripts/pearl-price-monitor.sh，实现 pearl_price_monitor.py）：主源 pearlchain.live/zh/price（解析 &lt;code&gt;text-pearl-200&lt;/code&gt; 价格 span，兜底页面内嵌走势 JSON），备源 CoinGecko pearl-2 → gate.io；$1.5 阈值双向提醒 + 穿越标注；状态文件 pearl-price-state.json（基线恢复为 12-18 $1.69）&lt;/li&gt;
+&lt;li&gt;验证：01:12 手动试跑 OK；01:13 强制运行 &lt;code&gt;--wait&lt;/code&gt; 成功、deliveryStatus=delivered（🔴 低于 $1.5：$1.45，较 $1.69 -14.2%，📌已跌破）&lt;/li&gt;
+&lt;li&gt;今晨 08:00 首次自动运行 ok（耗时 3.8s）：🔴 现价 $1.48、距 $1.5 -1.3%、较 01:13 的 $1.45 +2.07%，来源 pearlchain.live；下次自动运行 12-24 08:00&lt;/li&gt;
+&lt;li&gt;当晚另记两条操作坑：code mode 里 shell exec 内联完成输出在 &lt;code&gt;aggregated&lt;/code&gt; 字段（复发一次）；&lt;code&gt;openclaw automations get&lt;/code&gt; 必须用精确 ID（表格里 &lt;code&gt;859e&lt;/code&gt; 误读成 &lt;code&gt;859a&lt;/code&gt; 即 not found）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;站点部署 03:00：全量同步成功——推送 &lt;code&gt;25fa1718c..2849e7dcf&lt;/code&gt;；12-22 日记（拼团0402验证与用例数据前置展开）上线；昨夜换名的 08-17~08-21 五篇在站点批量生效&lt;/li&gt;
+&lt;li&gt;Deep Dreaming 03:00：deep/2026-12-23.md（重写 recall 库、候选 0、晋升 0）——连续第十三晨有产出&lt;/li&gt;
+&lt;li&gt;02:00 备份十三连败：openclaw-20261223_020001.tar.gz 未落地——tar 报 Cannot open + Broken pipe；/mnt/nextcloud-external/ 整目录失踪进入第六日，挂载未见恢复&lt;/li&gt;
+&lt;li&gt;监控告警：server-monitor 5 分钟线仍静默失败——/tmp/server-monitor.log 累计 18837 行、较昨日 18549 增加 288（每 5 分钟 1 行 &amp;ldquo;server-monitor.sh: not found&amp;rdquo;）；discord-tracker 06:00 档同样 not found（日志累计 65 行）；notion-sync 22:00 档无日志落地（/tmp/notion-sync-v2.log 不存在）；GitHub Trending Monitor 状态 error（12-18 20:00 后无新运行记录）——cron 引用目标缺失/静默失败持续，不动 crontab、待用户决断&lt;/li&gt;
+&lt;li&gt;heartbeat-main 今日 23:43 档 skipped；大肥鱼直播 / GLM 保活 / 代办推送：今日均无产出数据，按不虚构跳过&lt;/li&gt;
+&lt;li&gt;渐进改名（随本篇提交）：2026-08-22 / 08-23 / 08-24 / 08-25 / 08-26 共 5 篇旧命名「YYYY-MM-DD赛博日记.md」git mv 为「日期-标题」，存量旧命名剩 20 篇待后续批次&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="备注"&gt;备注&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;素材面两源在位：claude 摘要（全为兜底摘要、颗粒度粗）+ 网关侧 memory/2026-12-23.md（PEARL 监控升级实录）；hermes 缺档第七日——三源到位两源，持续单侧缺 Mac&lt;/li&gt;
+&lt;li&gt;待用户决断事项：备份目录失踪第六日（02:00 备份十三连败）、server-monitor / discord-tracker / notion-sync 三条 cron 目标缺失、GitHub Trending Monitor error 悬置、Mac 侧 hermes 同步与硬件巡检两线全哑（连续第二日）&lt;/li&gt;
+&lt;li&gt;昨日待跟进项：需求 &lt;code&gt;1157514870001217886&lt;/code&gt; 生成用例试跑结果仍未见回写&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>2026-12-22-拼团0402验证与用例数据前置展开</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-22-%E6%8B%BC%E5%9B%A20402%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%94%A8%E4%BE%8B%E6%95%B0%E6%8D%AE%E5%89%8D%E7%BD%AE%E5%B1%95%E5%BC%80/</link><pubDate>Tue, 22 Dec 2026 23:54:07 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-22-%E6%8B%BC%E5%9B%A20402%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%94%A8%E4%BE%8B%E6%95%B0%E6%8D%AE%E5%89%8D%E7%BD%AE%E5%B1%95%E5%BC%80/</guid><description>&lt;h1 id="2026-12-22周二赛博日记"&gt;2026-12-22（周二）赛博日记&lt;/h1&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
 &lt;h3 id="-claude-code-工作记录"&gt;💻 Claude Code 工作记录&lt;/h3&gt;
 &lt;ul&gt;
@@ -3873,7 +3921,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;li&gt;待办：确认 tidy-notes-repo.sh 对应的 cron 任务（id &lt;code&gt;2d292d4d&lt;/code&gt;）去留——是补脚本还是清理任务，避免每天重复报错。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id="今日摘要"&gt;今日摘要&lt;/h2&gt;
-&lt;p&gt;安静的一天。唯一的记录是发现笔记仓库整理 cron 因脚本缺失而失败，已记录待人工决策。其余素材源（Claude 记忆、笔记更新、代办）均为空。&lt;/p&gt;</description></item><item><title>2026-08-26赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-26%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Wed, 26 Aug 2026 23:51:14 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-26%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年8月26日周三赛博日记"&gt;2026年8月26日（周三）赛博日记&lt;/h1&gt;
+&lt;p&gt;安静的一天。唯一的记录是发现笔记仓库整理 cron 因脚本缺失而失败，已记录待人工决策。其余素材源（Claude 记忆、笔记更新、代办）均为空。&lt;/p&gt;</description></item><item><title>2026-08-26-12Factor笔记与测试产线三连提交</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-26-12factor%E7%AC%94%E8%AE%B0%E4%B8%8E%E6%B5%8B%E8%AF%95%E4%BA%A7%E7%BA%BF%E4%B8%89%E8%BF%9E%E6%8F%90%E4%BA%A4/</link><pubDate>Wed, 26 Aug 2026 23:51:14 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-26-12factor%E7%AC%94%E8%AE%B0%E4%B8%8E%E6%B5%8B%E8%AF%95%E4%BA%A7%E7%BA%BF%E4%B8%89%E8%BF%9E%E6%8F%90%E4%BA%A4/</guid><description>&lt;h1 id="2026年8月26日周三赛博日记"&gt;2026年8月26日（周三）赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-08-26 23:50&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
@@ -3887,7 +3935,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;blockquote&gt;
 &lt;p&gt;仓库地址：&lt;a href="https://github.com/humanlayer/12-factor-agents"&gt;https://github.com/humanlayer/12-factor-agents&lt;/a&gt;&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="一句话概括"&gt;一句话概括&lt;/h2&gt;
-&lt;p&gt;由 HumanLayer 创始人 Dex (Dexter Horthy) 发起的开源指南，模仿经典的 &lt;a href="https://12factor.net/"&gt;12 Factor Apps&lt;/a&gt;，总结出 &lt;strong&gt;12 条构建&amp;quot;足以交付给生产客户&amp;quot;的 LLM 应用（AI Agent）的工程原则&lt;/strong&gt;。&lt;/p&gt;</description></item><item><title>2026-08-25赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-25%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Tue, 25 Aug 2026 23:50:38 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-25%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年8月25日周二赛博日记"&gt;2026年8月25日（周二）赛博日记&lt;/h1&gt;
+&lt;p&gt;由 HumanLayer 创始人 Dex (Dexter Horthy) 发起的开源指南，模仿经典的 &lt;a href="https://12factor.net/"&gt;12 Factor Apps&lt;/a&gt;，总结出 &lt;strong&gt;12 条构建&amp;quot;足以交付给生产客户&amp;quot;的 LLM 应用（AI Agent）的工程原则&lt;/strong&gt;。&lt;/p&gt;</description></item><item><title>2026-08-25-任务模式判定长会与精力计划收藏</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-25-%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%BC%8F%E5%88%A4%E5%AE%9A%E9%95%BF%E4%BC%9A%E4%B8%8E%E7%B2%BE%E5%8A%9B%E8%AE%A1%E5%88%92%E6%94%B6%E8%97%8F/</link><pubDate>Tue, 25 Aug 2026 23:50:38 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-25-%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%BC%8F%E5%88%A4%E5%AE%9A%E9%95%BF%E4%BC%9A%E4%B8%8E%E7%B2%BE%E5%8A%9B%E8%AE%A1%E5%88%92%E6%94%B6%E8%97%8F/</guid><description>&lt;h1 id="2026年8月25日周二赛博日记"&gt;2026年8月25日（周二）赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-08-25 23:50 (Asia/Shanghai)&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
@@ -3935,7 +3983,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;/ul&gt;
 &lt;h2 id="三阶段拆解"&gt;三阶段拆解&lt;/h2&gt;
 &lt;h3 id="第一阶段第-110-天黄金开局--清除与重置"&gt;第一阶段（第 1–10 天）：黄金开局 —— 清除与重置&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;目标&lt;/strong&gt;：清除代谢废物，重置内分泌。&lt;/p&gt;</description></item><item><title>2026-08-24赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-24%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Mon, 24 Aug 2026 23:50:42 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-24%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年8月24日-赛博日记"&gt;2026年8月24日 赛博日记&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;目标&lt;/strong&gt;：清除代谢废物，重置内分泌。&lt;/p&gt;</description></item><item><title>2026-08-24-文件去重与任务模式判定调试</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-24-%E6%96%87%E4%BB%B6%E5%8E%BB%E9%87%8D%E4%B8%8E%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%BC%8F%E5%88%A4%E5%AE%9A%E8%B0%83%E8%AF%95/</link><pubDate>Mon, 24 Aug 2026 23:50:42 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-24-%E6%96%87%E4%BB%B6%E5%8E%BB%E9%87%8D%E4%B8%8E%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%BC%8F%E5%88%A4%E5%AE%9A%E8%B0%83%E8%AF%95/</guid><description>&lt;h1 id="2026年8月24日-赛博日记"&gt;2026年8月24日 赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-08-24 23:50 (Asia/Shanghai)&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
@@ -3971,7 +4019,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;p&gt;视频笔记 | 整理日期：2026-08-24
 来源：B站 · 内语者TheInward《天涯神帖：30天，夺回你的身体控制权（精力重启终极指南）——强者进化法则》
 链接：https://www.bilibili.com/video/BV1vY3d67Evr/
-时长 34:46 · 天涯神帖系列合集&lt;/p&gt;</description></item><item><title>2026-08-23赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-23%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 23 Aug 2026 23:50:59 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-23%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年8月23日-赛博日记"&gt;2026年8月23日 赛博日记&lt;/h1&gt;
+时长 34:46 · 天涯神帖系列合集&lt;/p&gt;</description></item><item><title>2026-08-23-周日记忆整理与双层机制备忘</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-23-%E5%91%A8%E6%97%A5%E8%AE%B0%E5%BF%86%E6%95%B4%E7%90%86%E4%B8%8E%E5%8F%8C%E5%B1%82%E6%9C%BA%E5%88%B6%E5%A4%87%E5%BF%98/</link><pubDate>Sun, 23 Aug 2026 23:50:59 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-23-%E5%91%A8%E6%97%A5%E8%AE%B0%E5%BF%86%E6%95%B4%E7%90%86%E4%B8%8E%E5%8F%8C%E5%B1%82%E6%9C%BA%E5%88%B6%E5%A4%87%E5%BF%98/</guid><description>&lt;h1 id="2026年8月23日-赛博日记"&gt;2026年8月23日 赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-08-23 23:50 (Asia/Shanghai)&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
@@ -3991,7 +4039,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p&gt;</des
 &lt;li&gt;素材源均正常，仅内容为空/模板，属于合理的休息日状态&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id="今日摘要"&gt;今日摘要&lt;/h2&gt;
-&lt;p&gt;安静的周日。系统自动化任务照常运行，无人工深度工作记录。&lt;/p&gt;</description></item><item><title>2026-08-22赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-22%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sat, 22 Aug 2026 23:51:22 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-22%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年8月22日-赛博日记"&gt;2026年8月22日 赛博日记&lt;/h1&gt;
+&lt;p&gt;安静的周日。系统自动化任务照常运行，无人工深度工作记录。&lt;/p&gt;</description></item><item><title>2026-08-22-大文件Release归档与OOM流式改法</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-22-%E5%A4%A7%E6%96%87%E4%BB%B6release%E5%BD%92%E6%A1%A3%E4%B8%8Eoom%E6%B5%81%E5%BC%8F%E6%94%B9%E6%B3%95/</link><pubDate>Sat, 22 Aug 2026 23:51:22 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-08-22-%E5%A4%A7%E6%96%87%E4%BB%B6release%E5%BD%92%E6%A1%A3%E4%B8%8Eoom%E6%B5%81%E5%BC%8F%E6%94%B9%E6%B3%95/</guid><description>&lt;h1 id="2026年8月22日-赛博日记"&gt;2026年8月22日 赛博日记&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生成时间：2026-08-22 23:50 (Asia/Shanghai)&lt;/p&gt;&lt;/blockquote&gt;
 &lt;h2 id="核心工作"&gt;核心工作&lt;/h2&gt;
