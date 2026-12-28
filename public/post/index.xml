@@ -1,4 +1,55 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 27 Dec 2026 23:55:58 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-25-指标看板上线与审核队列清理</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-25-%E6%8C%87%E6%A0%87%E7%9C%8B%E6%9D%BF%E4%B8%8A%E7%BA%BF%E4%B8%8E%E5%AE%A1%E6%A0%B8%E9%98%9F%E5%88%97%E6%B8%85%E7%90%86/</link><pubDate>Sun, 27 Dec 2026 23:55:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-25-%E6%8C%87%E6%A0%87%E7%9C%8B%E6%9D%BF%E4%B8%8A%E7%BA%BF%E4%B8%8E%E5%AE%A1%E6%A0%B8%E9%98%9F%E5%88%97%E6%B8%85%E7%90%86/</guid><description>&lt;h1 id="2026-12-25周五赛博日记">2026-12-25（周五）赛博日记&lt;/h1>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文章 on 蓝色空间号</title><link>https://bluespace.eu.org/post/</link><description>Recent content in 文章 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Mon, 28 Dec 2026 23:53:22 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/post/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-28-回归两轮全绿与误判结案</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-28-%E5%9B%9E%E5%BD%92%E4%B8%A4%E8%BD%AE%E5%85%A8%E7%BB%BF%E4%B8%8E%E8%AF%AF%E5%88%A4%E7%BB%93%E6%A1%88/</link><pubDate>Mon, 28 Dec 2026 23:53:22 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-28-%E5%9B%9E%E5%BD%92%E4%B8%A4%E8%BD%AE%E5%85%A8%E7%BB%BF%E4%B8%8E%E8%AF%AF%E5%88%A4%E7%BB%93%E6%A1%88/</guid><description>&lt;h1 id="2026-12-28周一赛博日记">2026-12-28（周一）赛博日记&lt;/h1>
+&lt;h2 id="核心工作">核心工作&lt;/h2>
+&lt;h3 id="-claude-code-工作记录">💻 Claude Code 工作记录&lt;/h3>
+&lt;ul>
+&lt;li>素材在位：claude_2026-12-28.md 22:17 落盘（9281B，Claude 0 / Cursor 16 个会话、共 491 条消息，全天集中在项目X 测试平台线）——今日主线：回归测试收官 + 需求误判结案闭环&lt;/li>
+&lt;li>回归两轮全绿：
+&lt;ul>
+&lt;li>首轮（10:55 档，107 条消息）：对收到的失败通知做甄别——系修复前的复现测试与主分支对照测试结果、均已处理；最终回归测试 &lt;strong>710 条通过、8 条跳过、0 条失败&lt;/strong>，修复已上线并完成页面验证&lt;/li>
+&lt;li>次轮（16:45 档，220 条消息大会话）：后台回归测试 &lt;strong>215 个全部通过&lt;/strong>，平台问题分类修复已推送、当时待部署；19:28 档确认本轮修复已合入并上线（提交 7cdb079）&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>需求 &lt;code>1157514870001217878&lt;/code> 误判结案闭环（19:28 档，197 条消息）：
+&lt;ul>
+&lt;li>原先误记为平台问题的 10 条已按根因改回&lt;/li>
+&lt;li>B 坐席独立角色账号与数据替换完成&lt;/li>
+&lt;li>843556 / 843565 已按「无平台缺陷」结案并释放转交&lt;/li>
+&lt;li>前置排查（17:33 档）：本地生成日志查询无该需求匹配记录，此前已通过线上执行记录与 ES 服务日志交叉核实根因，排查结论维持不变&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>环境确认（14:08 档）：实例上的 &lt;code>db_merp&lt;/code> 即 PMS（采购平台）数据库，且对应 PMS 测试环境；早间 09:44 档（107 条消息）即在做旧库历史核查&lt;/li>
+&lt;li>AI 回复 Markdown 渲染修复上线：17:25 档确认本地预览服务系验证结束后主动关闭、显示异常退出不影响已上线的渲染修复；20:09 档指出远端 origin/main 比本地多一个刚合入的「AI 回复按 Markdown 渲染」提交 86daecec&lt;/li>
+&lt;li>「部署更新」按钮核查（18:35 档）：所用本地模拟服务在检查完成后手动关闭、异常退出不影响已推送的修复&lt;/li>
+&lt;li>genScenario 页面改版调研启动（20:09 档，124 条消息）：代码已读完，线上截图工具当前连不上，改版以远端 origin/main 为准&lt;/li>
+&lt;li>12-24 遗留方案延续（20:09 档，60 条消息）：完整方案已整理成 Markdown 文件，含两张流程图&lt;/li>
+&lt;li>TAPD 缺陷列表失败通知甄别（19:32 档）：刚收到的测试失败通知是修复前用于复现问题的结果，修复后已重新执行、相关测试全部通过&lt;/li>
+&lt;li>会话考古与日志追查（20:19 / 22:00 档）：后台全量检索确认本地未找到会话 &lt;code>2abc5b1c-829d-4bb5-84dd-c9a9a54c0071&lt;/code> 的记录；22:00 档（179 条消息）继续 Finding Log Entry 查日志条目&lt;/li>
+&lt;li>09:41 档收口 12-25 遗留部署任务：两次部署任务上次处理时已结束、无新待办&lt;/li>
+&lt;/ul>
+&lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
+&lt;ul>
+&lt;li>hermes_2026-12-28.md 缺档第十二日（最后一份仍是 12-16 的 16560B）——hermes 晚间同步线持续静默&lt;/li>
+&lt;li>硬件保活巡检连续第七日无落地：本轮 git pull 显示「Already up to date」，远端最后硬件提交仍是 12-21 深夜——Mac 侧晨间硬件巡检与晚间 hermes 同步两线持续全哑，维持既有判断：已无法区分「整机离线」与「推送链路故障」，建议人工核查 Mac 状态&lt;/li>
+&lt;/ul>
+&lt;h2 id="自动化运行">自动化运行&lt;/h2>
+&lt;ul>
+&lt;li>diary-hive 23:48（本篇）：git pull origin main → Already up to date；盘点发现今日（12-28）日记不存在 → 新建本篇；过去 7 天（12-21 ~ 12-27）逐日有档，无缺漏&lt;/li>
+&lt;li>站点部署 03:00：部署成功、恢复日更——commit 113d94d79（自动部署 2026-12-28 03:03:01），昨夜补录的 12-25 / 12-26 / 12-27 三篇全部上线，推送 718a36cd8..113d94d79 至站点仓库（bluespace.eu.org）&lt;/li>
+&lt;li>Deep Dreaming 03:00：deep/2026-12-28.md（重写 recall 库、候选 0、晋升 0）——连续第十八晨有产出&lt;/li>
+&lt;li>PEARL 价格监控 08:00 自动运行 ok：现价 $1.35（来源 pearlchain.live，side below），仍低于 $1.5 阈值、较 12-24 档 $1.44 再降、较 12-18 基线 $1.69 约 -20.1%；下次自动运行 12-29 08:00&lt;/li>
+&lt;li>02:00 备份十八连败：openclaw-20261228_020001.tar.gz 未落地——tar 报 Cannot open + Broken pipe；/mnt/nextcloud-external/ 整目录失踪进入第十一日，挂载未见恢复&lt;/li>
+&lt;li>监控告警：server-monitor 5 分钟线仍静默失败——/tmp/server-monitor.log 累计 20277 行、较 12-27 档 19989 增加 288（每日 +288）；discord-tracker 06:00 档同样 not found（累计 70 行、+1）；notion-sync 22:00 档无日志落地（/tmp/notion-sync-v2.log 不存在）——cron 引用目标缺失/静默失败持续，不动 crontab、待用户决断&lt;/li>
+&lt;li>agent-memory 同步（每日 1/5/9/13/17/21 档）：今日末档 21:37 收官，sync.log 持续 sync done、http_pushed=0 pending_left=0（报 gateway=DOWN 走 git 通道，零丢失）&lt;/li>
+&lt;li>大肥鱼直播 / GLM 保活 / 代办推送：今日均无产出数据，按不虚构跳过&lt;/li>
+&lt;li>渐进改名（随本篇提交）：2026-09-06 ~ 09-10 共 5 篇旧命名「YYYY-MM-DD赛博日记.md」git mv 为「日期-标题」，存量旧命名剩 5 篇（09-11 ~ 09-13、09-15、09-16）待后续批次&lt;/li>
+&lt;/ul>
+&lt;h2 id="备注">备注&lt;/h2>
+&lt;ul>
+&lt;li>素材单源：claude 摘要在位且量能为近期高位（16 会话、491 条消息）；hermes 缺档第十二日、网关侧 memory/2026-12-28.md 亦缺——三源到位一源&lt;/li>
+&lt;li>日记链与站点链双双恢复日更：12-25 / 12-26 断更两夜的补录三篇已随今日 03:00 部署上线，本篇为断更闭合后首个正常夜档&lt;/li>
+&lt;li>待用户决断事项：备份目录失踪第十一日（02:00 备份十八连败）、server-monitor / discord-tracker / notion-sync 三条 cron 目标缺失、GitHub Trending Monitor error 悬置、Mac 侧 hermes 同步与硬件巡检两线全哑（连续第七日）&lt;/li>
+&lt;li>昨日待跟进项：需求 &lt;code>1157514870001217886&lt;/code> 生成用例试跑结果——今日素材仅见需求 878 的结案线，886 仍无回写，继续待跟进&lt;/li>
+&lt;/ul></description></item><item><title>2026-12-25-指标看板上线与审核队列清理</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-25-%E6%8C%87%E6%A0%87%E7%9C%8B%E6%9D%BF%E4%B8%8A%E7%BA%BF%E4%B8%8E%E5%AE%A1%E6%A0%B8%E9%98%9F%E5%88%97%E6%B8%85%E7%90%86/</link><pubDate>Sun, 27 Dec 2026 23:55:58 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-25-%E6%8C%87%E6%A0%87%E7%9C%8B%E6%9D%BF%E4%B8%8A%E7%BA%BF%E4%B8%8E%E5%AE%A1%E6%A0%B8%E9%98%9F%E5%88%97%E6%B8%85%E7%90%86/</guid><description>&lt;h1 id="2026-12-25周五赛博日记">2026-12-25（周五）赛博日记&lt;/h1>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-claude-code-工作记录">💻 Claude Code 工作记录&lt;/h3>
 &lt;ul>
@@ -3758,7 +3809,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>「reuse-first」规则入 Cursor 是个好信号：把工程习惯从口头约定升级为工具强约束。&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>今天以工程效率治理为主：完成测试项目入口改动并通过 ESLint、清理 84.6 GB 历史测试报告与远程聊天文件、沉淀 Cursor 全局复用规则、排查 tapd-mcp-server 配置位置。&lt;/p></description></item><item><title>2026-09-10赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-10%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Thu, 10 Sep 2026 23:50:45 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-10%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年9月10日周四赛博日记">2026年9月10日（周四）赛博日记&lt;/h1>
+&lt;p>今天以工程效率治理为主：完成测试项目入口改动并通过 ESLint、清理 84.6 GB 历史测试报告与远程聊天文件、沉淀 Cursor 全局复用规则、排查 tapd-mcp-server 配置位置。&lt;/p></description></item><item><title>2026-09-10-素材空窗与捕获链路自检</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-10-%E7%B4%A0%E6%9D%90%E7%A9%BA%E7%AA%97%E4%B8%8E%E6%8D%95%E8%8E%B7%E9%93%BE%E8%B7%AF%E8%87%AA%E6%A3%80/</link><pubDate>Thu, 10 Sep 2026 23:50:45 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-10-%E7%B4%A0%E6%9D%90%E7%A9%BA%E7%AA%97%E4%B8%8E%E6%8D%95%E8%8E%B7%E9%93%BE%E8%B7%AF%E8%87%AA%E6%A3%80/</guid><description>&lt;h1 id="2026年9月10日周四赛博日记">2026年9月10日（周四）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-09-10 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -3779,7 +3830,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>值得留意的是 Todoist 查询工具在本次运行环境中不可用，如果连续多日代办统计缺失，建议检查 cron 任务的工具授权配置。&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>素材空窗日。自动化链路（git 提交历史）显示系统本身运行正常，仅今日无数据产出。连续第二天需要关注素材捕获是否正常（如明日仍为空，建议人工排查）。&lt;/p></description></item><item><title>2026-09-09赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-09%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Wed, 09 Sep 2026 23:50:40 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-09%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年9月9日周三赛博日记">2026年9月9日（周三）赛博日记&lt;/h1>
+&lt;p>素材空窗日。自动化链路（git 提交历史）显示系统本身运行正常，仅今日无数据产出。连续第二天需要关注素材捕获是否正常（如明日仍为空，建议人工排查）。&lt;/p></description></item><item><title>2026-09-09-通知来源排查与TAPD需求抓取</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-09-%E9%80%9A%E7%9F%A5%E6%9D%A5%E6%BA%90%E6%8E%92%E6%9F%A5%E4%B8%8Etapd%E9%9C%80%E6%B1%82%E6%8A%93%E5%8F%96/</link><pubDate>Wed, 09 Sep 2026 23:50:40 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-09-%E9%80%9A%E7%9F%A5%E6%9D%A5%E6%BA%90%E6%8E%92%E6%9F%A5%E4%B8%8Etapd%E9%9C%80%E6%B1%82%E6%8A%93%E5%8F%96/</guid><description>&lt;h1 id="2026年9月9日周三赛博日记">2026年9月9日（周三）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-09-09 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -3789,7 +3840,7 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>&lt;strong>项目&lt;/strong>：&lt;code>d/code/AI-TEST&lt;/code>（本地 AI 实验项目）&lt;/li>
 &lt;li>&lt;strong>时间跨度&lt;/strong>：11:05 ~ 18:52&lt;/li>
 &lt;/ul>
-&lt;p>&lt;strong>主要工作线索：&lt;/strong>&lt;/p></description></item><item><title>2026-09-08赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Tue, 08 Sep 2026 23:50:53 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-08%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年9月8日周二赛博日记">2026年9月8日（周二）赛博日记&lt;/h1>
+&lt;p>&lt;strong>主要工作线索：&lt;/strong>&lt;/p></description></item><item><title>2026-09-08-1.0.4发版与通知弹窗改造</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-08-1.0.4%E5%8F%91%E7%89%88%E4%B8%8E%E9%80%9A%E7%9F%A5%E5%BC%B9%E7%AA%97%E6%94%B9%E9%80%A0/</link><pubDate>Tue, 08 Sep 2026 23:50:53 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-08-1.0.4%E5%8F%91%E7%89%88%E4%B8%8E%E9%80%9A%E7%9F%A5%E5%BC%B9%E7%AA%97%E6%94%B9%E9%80%A0/</guid><description>&lt;h1 id="2026年9月8日周二赛博日记">2026年9月8日（周二）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-09-08 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
@@ -3834,12 +3885,12 @@ assistant: 好了，完全搞清楚了。让我总结给大佬：&lt;/p></descri
 &lt;li>「通知改居中强提醒弹窗」这个交互改动值得关注：AI 完成通知如果都改为强制确认弹窗，可能造成打断疲劳，后续可观察使用反馈&lt;/li>
 &lt;/ul>
 &lt;h2 id="今日摘要">今日摘要&lt;/h2>
-&lt;p>今天是围绕项目X 的迭代日：上午完成 1.0.4 版本发布，下午提取分销/药品上架相关 PRD 并归档 Epic，晚上推进「AI 通知改为居中确认弹窗」的需求实现。穿插排查了 8787 服务端口与 cursor-agent PATH 污染问题。全天 30 个会话、485 条消息，消息量集中在两个大会话（通知改造 161 条、代码 patch 审查 96 条）。&lt;/p></description></item><item><title>2026-09-07赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-07%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Mon, 07 Sep 2026 23:50:59 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-07%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026年9月7日周一赛博日记">2026年9月7日（周一）赛博日记&lt;/h1>
+&lt;p>今天是围绕项目X 的迭代日：上午完成 1.0.4 版本发布，下午提取分销/药品上架相关 PRD 并归档 Epic，晚上推进「AI 通知改为居中确认弹窗」的需求实现。穿插排查了 8787 服务端口与 cursor-agent PATH 污染问题。全天 30 个会话、485 条消息，消息量集中在两个大会话（通知改造 161 条、代码 patch 审查 96 条）。&lt;/p></description></item><item><title>2026-09-07-TAPD用例全绿与冻结事故复盘</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-07-tapd%E7%94%A8%E4%BE%8B%E5%85%A8%E7%BB%BF%E4%B8%8E%E5%86%BB%E7%BB%93%E4%BA%8B%E6%95%85%E5%A4%8D%E7%9B%98/</link><pubDate>Mon, 07 Sep 2026 23:50:59 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-07-tapd%E7%94%A8%E4%BE%8B%E5%85%A8%E7%BB%BF%E4%B8%8E%E5%86%BB%E7%BB%93%E4%BA%8B%E6%95%85%E5%A4%8D%E7%9B%98/</guid><description>&lt;h1 id="2026年9月7日周一赛博日记">2026年9月7日（周一）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-09-07 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-claude-code-工作记录">💻 Claude Code 工作记录&lt;/h3>
-&lt;p>今日全部会话来自 Cursor（Claude Code 0 个），共 &lt;strong>10 个会话、324 条消息&lt;/strong>，全部集中在 &lt;code>d/code/AI-TEST&lt;/code> 项目，主线是 &lt;strong>TAPD 测试协同 + 需求管理&lt;/strong>：&lt;/p></description></item><item><title>2026-09-06赛博日记</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-06%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><pubDate>Sun, 06 Sep 2026 23:50:37 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-06%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</guid><description>&lt;h1 id="2026-09-06周日赛博日记">2026-09-06（周日）赛博日记&lt;/h1>
+&lt;p>今日全部会话来自 Cursor（Claude Code 0 个），共 &lt;strong>10 个会话、324 条消息&lt;/strong>，全部集中在 &lt;code>d/code/AI-TEST&lt;/code> 项目，主线是 &lt;strong>TAPD 测试协同 + 需求管理&lt;/strong>：&lt;/p></description></item><item><title>2026-09-06-AWQ量化定案与窗口固化</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-06-awq%E9%87%8F%E5%8C%96%E5%AE%9A%E6%A1%88%E4%B8%8E%E7%AA%97%E5%8F%A3%E5%9B%BA%E5%8C%96/</link><pubDate>Sun, 06 Sep 2026 23:50:37 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-09-06-awq%E9%87%8F%E5%8C%96%E5%AE%9A%E6%A1%88%E4%B8%8E%E7%AA%97%E5%8F%A3%E5%9B%BA%E5%8C%96/</guid><description>&lt;h1 id="2026-09-06周日赛博日记">2026-09-06（周日）赛博日记&lt;/h1>
 &lt;blockquote>
 &lt;p>生成时间：2026-09-06 23:50 (Asia/Shanghai)&lt;/p>&lt;/blockquote>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
