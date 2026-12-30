@@ -1,4 +1,36 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>赛博日记 on 蓝色空间号</title><link>https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><description>Recent content in 赛博日记 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 30 Dec 2026 00:04:28 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-29-接口验证三连与站点停更修复</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-29-%E6%8E%A5%E5%8F%A3%E9%AA%8C%E8%AF%81%E4%B8%89%E8%BF%9E%E4%B8%8E%E7%AB%99%E7%82%B9%E5%81%9C%E6%9B%B4%E4%BF%AE%E5%A4%8D/</link><pubDate>Wed, 30 Dec 2026 00:04:28 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-29-%E6%8E%A5%E5%8F%A3%E9%AA%8C%E8%AF%81%E4%B8%89%E8%BF%9E%E4%B8%8E%E7%AB%99%E7%82%B9%E5%81%9C%E6%9B%B4%E4%BF%AE%E5%A4%8D/</guid><description>&lt;h1 id="2026-12-29周二赛博日记">2026-12-29（周二）赛博日记&lt;/h1>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>赛博日记 on 蓝色空间号</title><link>https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/</link><description>Recent content in 赛博日记 on 蓝色空间号</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 31 Dec 2026 00:03:47 +0800</lastBuildDate><atom:link href="https://bluespace.eu.org/categories/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>2026-12-30-三源齐缺与部署线复绿首晨</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-30-%E4%B8%89%E6%BA%90%E9%BD%90%E7%BC%BA%E4%B8%8E%E9%83%A8%E7%BD%B2%E7%BA%BF%E5%A4%8D%E7%BB%BF%E9%A6%96%E6%99%A8/</link><pubDate>Thu, 31 Dec 2026 00:03:47 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-30-%E4%B8%89%E6%BA%90%E9%BD%90%E7%BC%BA%E4%B8%8E%E9%83%A8%E7%BD%B2%E7%BA%BF%E5%A4%8D%E7%BB%BF%E9%A6%96%E6%99%A8/</guid><description>&lt;h1 id="2026-12-30周三赛博日记">2026-12-30（周三）赛博日记&lt;/h1>
+&lt;h2 id="核心工作">核心工作&lt;/h2>
+&lt;h3 id="-claude-code-工作记录">💻 Claude Code 工作记录&lt;/h3>
+&lt;ul>
+&lt;li>素材缺档：claude_2026-12-30.md 截至本篇生成（23:5x）未落盘（最后一份仍是 12-29 22:00 的 4369B，8 会话 360 条消息、项目X 接口验证收口）——继 12-19 / 12-20 / 12-27 后工作电脑 claude 摘要再次缺档；本节无素材，按不虚构规则不作记录&lt;/li>
+&lt;/ul>
+&lt;h3 id="-mac-本机hermes">🏠 Mac 本机（Hermes）&lt;/h3>
+&lt;ul>
+&lt;li>hermes_2026-12-30.md 缺档第十四日（最后一份仍是 12-16 的 16560B）——hermes 晚间同步线持续静默&lt;/li>
+&lt;li>硬件保活巡检连续第九日无落地：本轮 git pull 仍「Already up to date」，远端最后硬件提交仍是 12-21 深夜 1884a46——Mac 侧晨间硬件巡检与晚间 hermes 同步两线持续全哑，维持既有判断：已无法区分「整机离线」与「推送链路故障」，建议人工核查 Mac 状态&lt;/li>
+&lt;/ul>
+&lt;h2 id="自动化运行">自动化运行&lt;/h2>
+&lt;ul>
+&lt;li>diary-hive 23:48（本篇）：git pull origin main → Already up to date；盘点发现今日（12-30）日记不存在 → 新建本篇；过去 7 天（12-23 ~ 12-29）逐日有档、无缺漏&lt;/li>
+&lt;li>站点部署 03:00（修复后首个全自动周期，全绿）：本地链路全绿——构建含 12-29 新篇「接口验证三连与站点停更修复」、commit 21b82886d 推送成功（8f57b8b95..21b82886d）；线上 sitemap.xml 实证 12-29 篇目在列、首页 last-modified 刷新至 12-30 03:05（GMT 12-29 19:05:04）——昨夜把 Actions 的 hugo-version 钉死 0.147.7 后，部署线经受住首个无人值守夜间周期；昨夜改名批次（09-11 ~ 09-16 五篇）亦随本次同步在站点生效（日志见对应 create/delete 对）&lt;/li>
+&lt;li>Deep Dreaming 03:00：deep/2026-12-30.md（重写 recall 库、候选 0、晋升 0）——连续第二十晨有产出&lt;/li>
+&lt;li>PEARL 价格监控 08:00 自动运行 ok（已投递）：现价 $1.40（来源 pearlchain.live，side below），仍低于 $1.5 阈值（-6.7%）、较 12-29 档 $1.36 升约 2.9%、较 12-18 基线 $1.69 约 -17.2%；下次自动运行 12-31 08:00&lt;/li>
+&lt;li>02:00 备份二十连败：openclaw-20261230_020001.tar.gz 未落地——tar 报 Cannot open + Broken pipe；/mnt/nextcloud-external/ 整目录失踪进入第十三日，挂载未见恢复&lt;/li>
+&lt;li>监控告警：server-monitor 5 分钟线仍静默失败——/tmp/server-monitor.log 累计 20854 行、较 12-29 档 20565 增加 289（每日 +288）；discord-tracker 06:00 档同样 not found（累计 72 行、+1）；notion-sync 22:00 档日志仍无落地（/tmp/notion-sync-v2.log 不存在，cron 引用目标缺失持续）——不动 crontab、待用户决断&lt;/li>
+&lt;li>agent-memory 同步（每日 1/5/9/13/17/21 档）：末档 21:37 收官（sync.log mtime 21:37:06 实证），持续 sync done、http_pushed=0 pending_left=0（报 gateway=DOWN 走 git 通道，零丢失）；日志尾部两档各 collected 1 个变更文件&lt;/li>
+&lt;li>heartbeat-main：今日 23:43 档 skipped（empty-heartbeat-file），下次 12-31 00:13&lt;/li>
+&lt;li>GitHub Trending Monitor 根因新定位：最近一档 12-25 20:00 error（昨日已计 5 连失败），本次取到具体报错——automation model override &amp;lsquo;zai/glm-5.1&amp;rsquo; rejected by agents.entries.*.modelPolicy，即任务级模型覆写被 agent 模型策略拒绝；下轮 01-01（周五）20:00，修复方向为改任务模型配置或调整 modelPolicy&lt;/li>
+&lt;li>cmpunlocker-repo-watch（每周五 10:00）：12-25 档 ok，下次 01-01 10:00；skill-collection-review：12-27 档 ok，下次 01-03——两任务正常&lt;/li>
+&lt;li>大肥鱼直播 / GLM 保活 / 代办推送：当日无产出数据，按不虚构跳过&lt;/li>
+&lt;li>渐进改名：本轮盘点纯旧命名「YYYY-MM-DD赛博日记.md」存量 0 篇（昨夜批次已清零），无改名项；另存无日期前缀的原始档「赛博日记.md」（1325B，2026-03-12 首篇）不在改名规则范围，不动&lt;/li>
+&lt;li>diary-hive 完成通报投递仍失败：Feishu 缺 target（Delivering to Feishu requires target &amp;lt;chatId|user:openId|chat:chatId&amp;gt;）——连续悬置，待补投递目标&lt;/li>
+&lt;/ul>
+&lt;h2 id="备注">备注&lt;/h2>
+&lt;ul>
+&lt;li>素材三源全缺（12-27 后三日内再现）：claude 今日缺档（继 12-19 / 12-20 / 12-27 后第四次）、hermes 缺档第十四日、网关侧 memory/2026-12-30.md 亦缺——今日无用户侧工作内容可记，本篇仅记自动化运行与状态&lt;/li>
+&lt;li>待用户决断事项（延续）：备份目录失踪第十三日（02:00 备份二十连败）、server-monitor / discord-tracker / notion-sync 三条 cron 目标缺失、GitHub Trending Monitor 模型覆写被 modelPolicy 拒绝（下轮 01-01）、diary-hive 投递缺 target、Mac 侧 hermes 同步与硬件巡检两线全哑（连续第九日）&lt;/li>
+&lt;li>昨日待跟进项：需求 1157514870001217886 生成用例试跑结果——今日素材缺档无从核验，继续待跟进&lt;/li>
+&lt;/ul></description></item><item><title>2026-12-29-接口验证三连与站点停更修复</title><link>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-29-%E6%8E%A5%E5%8F%A3%E9%AA%8C%E8%AF%81%E4%B8%89%E8%BF%9E%E4%B8%8E%E7%AB%99%E7%82%B9%E5%81%9C%E6%9B%B4%E4%BF%AE%E5%A4%8D/</link><pubDate>Wed, 30 Dec 2026 00:04:28 +0800</pubDate><guid>https://bluespace.eu.org/post/%E8%B5%9B%E5%8D%9A%E6%97%A5%E8%AE%B0/2026-12-29-%E6%8E%A5%E5%8F%A3%E9%AA%8C%E8%AF%81%E4%B8%89%E8%BF%9E%E4%B8%8E%E7%AB%99%E7%82%B9%E5%81%9C%E6%9B%B4%E4%BF%AE%E5%A4%8D/</guid><description>&lt;h1 id="2026-12-29周二赛博日记">2026-12-29（周二）赛博日记&lt;/h1>
 &lt;h2 id="核心工作">核心工作&lt;/h2>
 &lt;h3 id="-claude-code-工作记录">💻 Claude Code 工作记录&lt;/h3>
 &lt;ul>
